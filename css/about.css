@@ -1,0 +1,767 @@
+/* ==========================================================================
+   about.css: styles used only by about.html
+   Builds on the design tokens and components in style.css.
+
+   Contents
+     1. Page header and "On this page" signal bus
+     2. Journey: readouts and signal path
+     3. Education: datasheet panel
+     4. Interests: technical cards and "beyond engineering" tiles
+     5. Strengths: component cards with indicator LEDs
+     6. Aspirations: roadmap signal chain
+     7. Closing call to action
+     8. Responsive
+   ========================================================================== */
+
+
+/* 1. PAGE HEADER ----------------------------------------------------------- */
+.about-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: end;
+  gap: var(--space-12);
+  padding-block: var(--space-16) var(--space-8);
+}
+
+.about-header__lede {
+  max-width: 38rem;
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.about-header__content > * {
+  animation: rise-in var(--duration-slow) var(--ease-out) both;
+}
+.about-header__content > :nth-child(2) { animation-delay: 80ms; }
+.about-header__content > :nth-child(3) { animation-delay: 160ms; }
+
+/* "On this page" links drawn as nodes on a vertical bus line */
+.signal-bus {
+  animation: rise-in var(--duration-slow) var(--ease-out) 240ms both;
+}
+
+.signal-bus__title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+.signal-bus ol {
+  position: relative;
+  padding: 0;
+  list-style: none;
+}
+
+/* The bus line */
+.signal-bus ol::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 5px;
+  width: 1px;
+  background: var(--color-border-glow);
+  opacity: 0.5;
+}
+
+.signal-bus a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) 0 var(--space-1) var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+/* Node on the bus */
+.signal-bus a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-glow);
+  border-radius: 50%;
+  transition: background-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.signal-bus a:hover {
+  color: var(--color-text);
+}
+
+.signal-bus a:hover::before {
+  background: var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan);
+}
+
+.signal-bus__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-cyan);
+}
+
+/* Shared intro paragraph under each section heading */
+.section-lede {
+  max-width: 42rem;
+  margin-bottom: var(--space-8);
+  color: var(--color-text-muted);
+}
+
+
+/* 2. JOURNEY --------------------------------------------------------------- */
+
+/* Numeric readouts, like a digital instrument display */
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+}
+
+.readout {
+  position: relative;
+  padding: var(--space-6);
+  background: rgba(4, 6, 11, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.readout:hover {
+  border-color: var(--color-border-glow);
+  box-shadow: var(--glow-sm);
+}
+
+/* Small corner marks, like the bezel of a display */
+.readout::before,
+.readout::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--color-cyan);
+  border-style: solid;
+  opacity: 0.6;
+}
+.readout::before { top: 6px;    left: 6px;  border-width: 1px 0 0 1px; }
+.readout::after  { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+.readout__value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-cyan);
+  text-shadow: 0 0 18px rgba(62, 224, 255, 0.45);
+}
+
+.readout__label {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Signal path: places connected by a circuit trace */
+.signal-path {
+  --via-size: 18px;
+  --path-gap: var(--space-6);
+  /* Width of one of the 4 columns; the trace ends at the last via's centre */
+  --path-column: calc((100% - 3 * var(--path-gap)) / 4);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--path-gap);
+  padding: 0;
+  list-style: none;
+}
+
+/* The trace connecting all nodes, from the first via to the last */
+.signal-path::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--via-size) / 2);
+  left: calc(var(--via-size) / 2);
+  right: calc(var(--path-column) - var(--via-size) / 2);
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-blue), var(--color-cyan));
+  opacity: 0.35;
+}
+
+/* A pulse of light that travels along the trace */
+.signal-path::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--via-size) / 2 - 1px);
+  left: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), transparent);
+  border-radius: 2px;
+  filter: drop-shadow(0 0 6px var(--color-cyan));
+  animation: pulse-across 5s linear infinite;
+}
+
+/* The pulse stops (and fades) where the trace ends, at the last via */
+@keyframes pulse-across {
+  from { left: 0; opacity: 0; }
+  10%  { opacity: 1; }
+  85%  { opacity: 1; }
+  to   { left: calc(100% - var(--path-column) - 40px); opacity: 0; }
+}
+
+.signal-path__node {
+  position: relative;
+  padding-top: calc(var(--via-size) + var(--space-4));
+}
+
+/* The via (connection point) for each node */
+.signal-path__via {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--via-size);
+  height: var(--via-size);
+  background: var(--color-bg);
+  border: 2px solid var(--color-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(62, 224, 255, 0.35);
+}
+
+.signal-path__via::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--color-cyan);
+  border-radius: 50%;
+}
+
+/* The current stop (ADA University) glows brighter */
+.signal-path__node--current .signal-path__via {
+  background: var(--color-cyan);
+  box-shadow: 0 0 0 4px rgba(62, 224, 255, 0.15), 0 0 18px var(--color-cyan);
+}
+
+.signal-path__node--current .signal-path__via::after {
+  background: var(--color-bg);
+}
+
+.signal-path__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.signal-path__title {
+  margin-top: var(--space-1);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.signal-path__text {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+
+/* 3. EDUCATION: DATASHEET PANEL ------------------------------------------- */
+.datasheet-panel {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-glow);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glow-sm);
+}
+
+/* Header strip, like the title bar of a component datasheet */
+.datasheet-panel__bar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-blue));
+}
+
+.datasheet-panel__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-8);
+}
+
+.datasheet-panel__title {
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+}
+
+.datasheet-panel__program {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-cyan);
+}
+
+.datasheet-panel__text {
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.datasheet-panel .datasheet__row {
+  grid-template-columns: 8rem 1fr;
+}
+
+
+/* 4. INTERESTS ------------------------------------------------------------- */
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.interest-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: transform var(--duration-base) var(--ease-out),
+              border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              opacity var(--duration-slow) var(--ease-out);
+}
+
+/* Row of pins along the top edge, like a chip package */
+.interest-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--space-6);
+  right: var(--space-6);
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--color-border-glow) 0 2px, transparent 2px 12px);
+  opacity: 0.5;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.interest-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-glow);
+  box-shadow: var(--glow-sm);
+}
+
+.interest-card:hover::before {
+  opacity: 1;
+}
+
+.interest-card__icon {
+  width: 36px;
+  height: 36px;
+  color: var(--color-cyan);
+}
+
+.interest-card__title {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.interest-card__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.interest-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-cyan);
+}
+
+.interest-card__link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.interest-card__link:hover svg {
+  transform: translateX(4px);
+}
+
+/* "Beyond engineering": a compact strip of tiles */
+.beyond {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  padding: var(--space-8);
+  background: rgba(4, 6, 11, 0.55);
+  border: 1px dashed var(--color-border-glow);
+  border-radius: var(--radius-md);
+}
+
+.beyond__title {
+  font-size: 1.4rem;
+}
+
+.beyond__text {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.hobby-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.hobby {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  font-size: var(--text-xs);
+  text-align: center;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-base) var(--ease-out),
+              color var(--duration-base) var(--ease-out);
+}
+
+.hobby svg {
+  width: 26px;
+  height: 26px;
+  color: var(--color-cyan);
+}
+
+.hobby:hover {
+  border-color: var(--color-border-glow);
+}
+
+
+/* 5. STRENGTHS ------------------------------------------------------------- */
+.strength-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.strength {
+  position: relative;
+  padding: var(--space-8);
+  /* Faint dot grid, like the pads on a prototyping board */
+  background:
+    radial-gradient(circle, rgba(120, 170, 230, 0.12) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.strength:hover {
+  border-color: var(--color-border-glow);
+  box-shadow: var(--glow-sm);
+}
+
+.strength__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+/* Reference designator, like "S1" printed next to a part on a circuit board */
+.strength__designator {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--color-text-dim);
+}
+
+/* Indicator LED: dim until the card is hovered */
+.strength__led {
+  width: 10px;
+  height: 10px;
+  background: #0f3a48;
+  border: 1px solid var(--color-border-glow);
+  border-radius: 50%;
+  transition: background-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.strength:hover .strength__led {
+  background: var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan), 0 0 20px rgba(62, 224, 255, 0.5);
+}
+
+.strength__title {
+  font-size: 1.5rem;
+}
+
+.strength__text {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+
+/* 6. ASPIRATIONS: ROADMAP ---------------------------------------------------
+   Three stages connected like blocks in a signal chain. */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.roadmap__stage {
+  position: relative;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+/* Arrow trace to the next stage */
+.roadmap__stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--space-12));
+  width: var(--space-12);
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-border-glow), var(--color-cyan));
+}
+
+.roadmap__stage:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  right: calc(-1 * var(--space-12) + 1px);
+  z-index: 1;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--color-cyan);
+}
+
+/* The final goal is highlighted */
+.roadmap__stage--goal {
+  background: linear-gradient(160deg, rgba(62, 224, 255, 0.12), rgba(47, 123, 255, 0.08));
+  border-color: var(--color-cyan);
+  box-shadow: var(--glow-md);
+}
+
+.roadmap__step {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.roadmap__title {
+  margin-top: var(--space-2);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.roadmap__text {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+
+/* 7. CLOSING CALL TO ACTION ----------------------------------------------- */
+.about-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about-cta__title {
+  font-size: 1.4rem;
+}
+
+.about-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+
+/* 8. RESPONSIVE ----------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .interest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .beyond {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-header {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding-top: var(--space-12);
+  }
+
+  .about-header__lede {
+    font-size: var(--text-base);
+  }
+
+  /* Signal path turns vertical: the trace runs down the left side */
+  .signal-path {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .signal-path::before {
+    top: calc(var(--via-size) / 2);
+    bottom: calc(var(--via-size) / 2);
+    left: calc(var(--via-size) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, var(--color-blue), var(--color-cyan));
+  }
+
+  .signal-path::after {
+    top: 0;
+    left: calc(var(--via-size) / 2 - 2px);
+    width: 4px;
+    height: 70px;
+    background: linear-gradient(180deg, transparent, var(--color-cyan), transparent);
+    animation-name: pulse-down;
+  }
+
+  @keyframes pulse-down {
+    from { top: 0;   opacity: 0; }
+    10%  { opacity: 1; }
+    85%  { opacity: 1; }
+    to   { top: 80%; opacity: 0; }
+  }
+
+  .signal-path__node {
+    padding-top: 0;
+    padding-left: calc(var(--via-size) + var(--space-6));
+  }
+
+  .datasheet-panel__body {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding: var(--space-6);
+  }
+
+  .hobby-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .strength-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strength {
+    padding: var(--space-6);
+  }
+
+  /* Roadmap turns vertical with arrows pointing down */
+  .roadmap {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .roadmap__stage:not(:last-child)::after {
+    top: auto;
+    bottom: calc(-1 * var(--space-8));
+    left: 50%;
+    right: auto;
+    width: 2px;
+    height: var(--space-8);
+    background: linear-gradient(180deg, var(--color-border-glow), var(--color-cyan));
+  }
+
+  .roadmap__stage:not(:last-child)::before {
+    top: auto;
+    bottom: calc(-1 * var(--space-8) + 1px);
+    left: calc(50% - 4px);
+    right: auto;
+    border-top: 7px solid var(--color-cyan);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 0;
+  }
+
+  .about-cta {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .readouts {
+    grid-template-columns: 1fr;
+  }
+
+  .interest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hobby-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .datasheet-panel__bar {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .about-cta__actions .btn {
+    flex: 1 1 100%;
+  }
+}

@@ -28,7 +28,7 @@
   /* Text */
   --color-text:          #e4ecf7;
   --color-text-muted:    #8b9bb4;
-  --color-text-dim:      #56657d;
+  --color-text-dim:      #7586a0;  /* ~5:1 contrast on navy: meets WCAG AA for small text */
 
   /* Accents */
   --color-cyan:          #3ee0ff;  /* electric cyan: primary accent */
@@ -98,6 +98,15 @@
 html {
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
+  /* In-page links (#section) stop below the sticky navigation bar */
+  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
+}
+
+/* Smooth scrolling for in-page links, only if motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -503,6 +512,35 @@ main {
 [data-reveal].is-hidden {
   opacity: 0;
   transform: translateY(20px);
+}
+
+/* Datasheet ------------------------------------------------------------
+   A list of facts styled like the pin table in a component datasheet.
+   Markup: <dl class="datasheet"><div class="datasheet__row"><dt>..</dt><dd>..</dd></div></dl> */
+.datasheet {
+  font-size: var(--text-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.datasheet__row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.datasheet dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.9;
+  color: var(--color-text-dim);
+}
+
+.datasheet dd {
+  color: var(--color-text);
 }
 
 /* Section headings shared by content pages */

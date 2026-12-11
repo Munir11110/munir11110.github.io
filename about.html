@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,12 +47,256 @@
 
   <!-- ================= Page content ================= -->
   <main id="main">
-    <!-- TEMPORARY heading: replaced when the About Me page is built -->
-    <section class="page-intro container">
-      <p class="chip-label">U2 · About Me</p>
-      <h1 class="page-title">About Me</h1>
-      <div class="chip-frame">
-        <p class="page-note">Temporary placeholder. The About Me page content will be built in an upcoming stage.</p>
+    <!-- ============ Page header + on-page navigation ============ -->
+    <header class="about-header container">
+      <div class="about-header__content">
+        <p class="chip-label">U2 · About Me</p>
+        <h1 class="page-title">About Me</h1>
+        <p class="about-header__lede">From Baku to ADA University: the path, interests and strengths that are leading me toward a career in semiconductor engineering.</p>
+      </div>
+
+      <nav class="signal-bus" aria-label="On this page">
+        <p class="signal-bus__title">On this page</p>
+        <ol>
+          <li><a href="#journey"><span class="signal-bus__num">01</span>My Journey</a></li>
+          <li><a href="#education"><span class="signal-bus__num">02</span>Education</a></li>
+          <li><a href="#interests"><span class="signal-bus__num">03</span>Interests</a></li>
+          <li><a href="#strengths"><span class="signal-bus__num">04</span>Strengths</a></li>
+          <li><a href="#aspirations"><span class="signal-bus__num">05</span>Aspirations</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <!-- ============ 01 Journey ============ -->
+    <section class="section container" id="journey" aria-labelledby="journey-title">
+      <div class="section-head">
+        <div>
+          <p class="chip-label">01 · Background</p>
+          <h2 class="section-title" id="journey-title">My Journey</h2>
+        </div>
+      </div>
+      <p class="section-lede">I was born in Baku, Azerbaijan, and I am originally from Qubadli. My education took me through nine different schools, including two years in the United States. Each new school meant a new environment, new classmates and new expectations, and learning to adapt became part of who I am.</p>
+
+      <div class="readouts">
+        <div class="readout" data-reveal>
+          <span class="readout__value">9</span>
+          <span class="readout__label">Schools attended</span>
+        </div>
+        <div class="readout" data-reveal style="--reveal-delay: 80ms">
+          <span class="readout__value">2</span>
+          <span class="readout__label">Years studying in the United States</span>
+        </div>
+        <div class="readout" data-reveal style="--reveal-delay: 160ms">
+          <span class="readout__value">2030</span>
+          <span class="readout__label">Graduating class at ADA University</span>
+        </div>
+      </div>
+
+      <ol class="signal-path" aria-label="My path">
+        <li class="signal-path__node" data-reveal>
+          <span class="signal-path__via" aria-hidden="true"></span>
+          <p class="signal-path__kicker">Origin</p>
+          <h3 class="signal-path__title">Qubadli, Azerbaijan</h3>
+          <p class="signal-path__text">Where I am originally from</p>
+        </li>
+        <li class="signal-path__node" data-reveal style="--reveal-delay: 80ms">
+          <span class="signal-path__via" aria-hidden="true"></span>
+          <p class="signal-path__kicker">Born</p>
+          <h3 class="signal-path__title">Baku, Azerbaijan</h3>
+          <p class="signal-path__text">Where I was born</p>
+        </li>
+        <li class="signal-path__node" data-reveal style="--reveal-delay: 160ms">
+          <span class="signal-path__via" aria-hidden="true"></span>
+          <p class="signal-path__kicker">School years</p>
+          <h3 class="signal-path__title">Nine schools</h3>
+          <p class="signal-path__text">Including two years in the United States</p>
+        </li>
+        <li class="signal-path__node signal-path__node--current" data-reveal style="--reveal-delay: 240ms">
+          <span class="signal-path__via" aria-hidden="true"></span>
+          <p class="signal-path__kicker">Now</p>
+          <h3 class="signal-path__title">ADA University</h3>
+          <p class="signal-path__text">Electrical Engineering, Class of 2030</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 02 Education ============ -->
+    <section class="section container" id="education" aria-labelledby="education-title">
+      <div class="section-head">
+        <div>
+          <p class="chip-label">02 · Education</p>
+          <h2 class="section-title" id="education-title">Current Education</h2>
+        </div>
+      </div>
+
+      <article class="datasheet-panel" data-reveal>
+        <div class="datasheet-panel__bar">
+          <span>Education · Current</span>
+          <span aria-hidden="true">EE · 2030</span>
+        </div>
+        <div class="datasheet-panel__body">
+          <div>
+            <h3 class="datasheet-panel__title">ADA University</h3>
+            <p class="datasheet-panel__program">Electrical Engineering · Class of 2030</p>
+            <p class="datasheet-panel__text">Electrical Engineering gives me the foundation that semiconductor engineering depends on: circuits, electronics and programming. This website is part of my individual project for SITE 1101.</p>
+          </div>
+          <dl class="datasheet">
+            <div class="datasheet__row"><dt>Institution</dt><dd>ADA University</dd></div>
+            <div class="datasheet__row"><dt>Program</dt><dd>Electrical Engineering</dd></div>
+            <div class="datasheet__row"><dt>Class</dt><dd>2030</dd></div>
+            <div class="datasheet__row"><dt>Course</dt><dd>SITE 1101 · Principles of Information Systems</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 03 Interests ============ -->
+    <section class="section container" id="interests" aria-labelledby="interests-title">
+      <div class="section-head">
+        <div>
+          <p class="chip-label">03 · Interests</p>
+          <h2 class="section-title" id="interests-title">What Interests Me</h2>
+        </div>
+      </div>
+
+      <div class="interest-grid">
+        <article class="interest-card" data-reveal>
+          <!-- Silicon wafer -->
+          <svg class="interest-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5 9h14M4 12h16M5 15h14M9 4.5v15M12 3.5v17M15 4.5v15"/></svg>
+          <h3 class="interest-card__title">Semiconductor Technology</h3>
+          <p class="interest-card__text">The materials and devices, such as transistors and integrated circuits, at the heart of every modern electronic system. This is the field I want to specialize in.</p>
+        </article>
+
+        <article class="interest-card" data-reveal style="--reveal-delay: 80ms">
+          <!-- Chip -->
+          <svg class="interest-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><rect x="10" y="10" width="4" height="4"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
+          <h3 class="interest-card__title">Chip Design</h3>
+          <p class="interest-card__text">Designing the circuits that become integrated chips, starting from basic building blocks like logic gates. My Logic Gates project focuses on one of them: the OR gate.</p>
+          <a class="interest-card__link" href="projects.html#logic-gates">Logic Gates project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="interest-card" data-reveal style="--reveal-delay: 160ms">
+          <!-- Resistor / circuit -->
+          <svg class="interest-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h4l1.5-4 3 8 3-8 3 8 1.5-4H23"/></svg>
+          <h3 class="interest-card__title">Electronics</h3>
+          <p class="interest-card__text">How components, circuits and sensors work together in real systems. My Robotics project focuses on testing a color sensor.</p>
+          <a class="interest-card__link" href="projects.html#robotics">Robotics project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="interest-card" data-reveal style="--reveal-delay: 240ms">
+          <!-- Code -->
+          <svg class="interest-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+          <h3 class="interest-card__title">Programming</h3>
+          <p class="interest-card__text">I program in Java and Python. Hardware and software are closely connected, and programming is an essential skill for a modern engineer.</p>
+        </article>
+      </div>
+
+      <div class="beyond" data-reveal>
+        <div>
+          <h3 class="beyond__title">Beyond Engineering</h3>
+          <p class="beyond__text">Outside engineering, I stay active through sports, and I am committed to continuous self-development.</p>
+        </div>
+        <ul class="hobby-list">
+          <li class="hobby">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 8V2.5M15.3 10.4l5-1.6M14 14.3l3 4.5M10 14.3l-3 4.5M8.7 10.4l-5-1.6"/></svg>
+            Football
+          </li>
+          <li class="hobby">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5v19M5.3 5.3c3.6 3.6 3.6 9.8 0 13.4M18.7 5.3c-3.6 3.6-3.6 9.8 0 13.4"/></svg>
+            Basketball
+          </li>
+          <li class="hobby">
+            <!-- Belt with knot -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h20v4H2z"/><rect x="9.5" y="7.5" width="5" height="7" rx="1"/><path d="M10.5 14.5L8 21M13.5 14.5L16 21"/></svg>
+            Brazilian Jiu-Jitsu
+          </li>
+          <li class="hobby">
+            <!-- Dumbbell -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>
+            Fitness
+          </li>
+          <li class="hobby">
+            <!-- Rising graph -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+            Self-development
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 04 Strengths ============ -->
+    <section class="section container" id="strengths" aria-labelledby="strengths-title">
+      <div class="section-head">
+        <div>
+          <p class="chip-label">04 · Strengths</p>
+          <h2 class="section-title" id="strengths-title">Core Strengths</h2>
+        </div>
+      </div>
+
+      <div class="strength-grid">
+        <article class="strength" data-reveal>
+          <div class="strength__top"><span class="strength__designator" aria-hidden="true">S1</span><span class="strength__led" aria-hidden="true"></span></div>
+          <h3 class="strength__title">Adaptability</h3>
+          <p class="strength__text">Studying at nine different schools, including two years in the United States, taught me to adjust quickly to new environments, people and expectations.</p>
+        </article>
+        <article class="strength" data-reveal style="--reveal-delay: 80ms">
+          <div class="strength__top"><span class="strength__designator" aria-hidden="true">S2</span><span class="strength__led" aria-hidden="true"></span></div>
+          <h3 class="strength__title">Curiosity</h3>
+          <p class="strength__text">I want to understand how technology works at its most fundamental level. That curiosity is what draws me to semiconductors and chip design.</p>
+        </article>
+        <article class="strength" data-reveal>
+          <div class="strength__top"><span class="strength__designator" aria-hidden="true">S3</span><span class="strength__led" aria-hidden="true"></span></div>
+          <h3 class="strength__title">Problem-Solving</h3>
+          <p class="strength__text">Engineering and programming both come down to breaking a problem into smaller parts and solving them step by step, a way of thinking I keep developing.</p>
+        </article>
+        <article class="strength" data-reveal style="--reveal-delay: 80ms">
+          <div class="strength__top"><span class="strength__designator" aria-hidden="true">S4</span><span class="strength__led" aria-hidden="true"></span></div>
+          <h3 class="strength__title">Willingness to Learn</h3>
+          <p class="strength__text">I see every course, project and new environment as an opportunity to learn, and I am committed to continuous personal development.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 05 Aspirations ============ -->
+    <section class="section container" id="aspirations" aria-labelledby="aspirations-title">
+      <div class="section-head">
+        <div>
+          <p class="chip-label">05 · Aspirations</p>
+          <h2 class="section-title" id="aspirations-title">Where I Am Heading</h2>
+        </div>
+      </div>
+      <p class="section-lede">My long-term goal is to specialize in semiconductor technology and chip design.</p>
+
+      <ol class="roadmap">
+        <li class="roadmap__stage" data-reveal>
+          <p class="roadmap__step">Stage 1 · Now</p>
+          <h3 class="roadmap__title">Electrical Engineering at ADA University</h3>
+          <p class="roadmap__text">Studying toward my degree as part of the Class of 2030.</p>
+        </li>
+        <li class="roadmap__stage" data-reveal style="--reveal-delay: 80ms">
+          <p class="roadmap__step">Stage 2 · Building</p>
+          <h3 class="roadmap__title">Strong Engineering Foundations</h3>
+          <p class="roadmap__text">Developing my knowledge of electronics, digital logic and programming.</p>
+        </li>
+        <li class="roadmap__stage roadmap__stage--goal" data-reveal style="--reveal-delay: 160ms">
+          <p class="roadmap__step">Stage 3 · Goal</p>
+          <h3 class="roadmap__title">Semiconductor Engineering</h3>
+          <p class="roadmap__text">Specializing in semiconductor technology and chip design.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ Closing call to action ============ -->
+    <section class="section container" aria-label="Continue exploring">
+      <div class="about-cta">
+        <h2 class="about-cta__title">Continue exploring</h2>
+        <div class="about-cta__actions">
+          <a class="btn btn--primary" href="projects.html">
+            View My Projects
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--outline" href="journey.html">Interactive Resume</a>
+        </div>
       </div>
     </section>
   </main>
