@@ -51,30 +51,48 @@
     <header class="projects-header container">
       <p class="chip-label">U3 · Projects</p>
       <h1 class="page-title">Projects</h1>
-      <p class="projects-header__lede">Three projects completed for SITE 1101: Principles of Information Systems at ADA University.</p>
+      <p class="projects-header__lede">Three team projects completed for SITE 1101: Principles of Information Systems at ADA University, each documented in a project video.</p>
       <ol class="project-index" aria-label="Jump to a project">
-        <li><a href="#logic-gates"><span class="project-index__num" aria-hidden="true">01</span><span><span class="project-index__title">Logic Gates</span><span class="project-index__subtitle">OR Gate</span></span></a></li>
+        <li><a href="#logic-gates"><span class="project-index__num" aria-hidden="true">01</span><span><span class="project-index__title">Logic Gates</span><span class="project-index__subtitle">AND, OR and NOT gates</span></span></a></li>
         <li><a href="#hour-of-code"><span class="project-index__num" aria-hidden="true">02</span><span><span class="project-index__title">Hour of Code</span><span class="project-index__subtitle">School No. 6</span></span></a></li>
-        <li><a href="#robotics"><span class="project-index__num" aria-hidden="true">03</span><span><span class="project-index__title">Robotics</span><span class="project-index__subtitle">Color Sensor Testing</span></span></a></li>
+        <li><a href="#robotics"><span class="project-index__num" aria-hidden="true">03</span><span><span class="project-index__title">Line-Following Robot</span><span class="project-index__subtitle">Colour sensor and PD control</span></span></a></li>
       </ol>
     </header>
 
+    <!-- ============ Team 48 ============ -->
+    <section class="container" aria-labelledby="team-title">
+      <div class="team-panel" data-reveal>
+        <div>
+          <p class="chip-label">Team 48 · SITE 1101</p>
+          <h2 class="team-panel__title" id="team-title">Team Projects</h2>
+          <p class="team-panel__text">All three projects were completed by Team 48, and each member contributed an equal 25% to every project. Below, each project separates what the team achieved from my personal contribution.</p>
+        </div>
+        <ul class="team-list" aria-label="Team 48 members">
+          <li class="member"><span class="member__badge" aria-hidden="true">ST</span><span><span class="member__name">Sinan Tahirov</span><span class="member__role">Team Leader</span></span></li>
+          <li class="member"><span class="member__badge" aria-hidden="true">OH</span><span><span class="member__name">Omar Haziyev</span><span class="member__role">Team Member</span></span></li>
+          <li class="member member--me"><span class="member__badge" aria-hidden="true">MH</span><span><span class="member__name">Munir Hazi</span><span class="member__role">Team Member · me</span></span></li>
+          <li class="member"><span class="member__badge" aria-hidden="true">HB</span><span><span class="member__name">Huseyn Babayev</span><span class="member__role">Team Member</span></span></li>
+        </ul>
+      </div>
+    </section>
+
     <!--
-      Each project below follows the same structure:
-        header  (number, category, title, subtitle, decorative schematic)
-        body    (tabs with the written details | photo gallery)
-      Blocks marked "Awaiting details" are placeholders for information
-      that has not been provided yet. Nothing in them is invented.
+      Each project follows the same structure:
+        header  number, category, title, subtitle, decorative schematic
+        body    video preview + links | team overview, my contribution
+                (with 25% share meter), skills
+      plus one feature unique to the project.
+      All content comes from the verified SITE 1101 project submissions.
     -->
 
     <!-- ============ Project 01: Logic Gates ============ -->
-    <section class="project container" id="logic-gates" aria-labelledby="logic-gates-title">
+    <section class="project project--logic container" id="logic-gates" aria-labelledby="logic-gates-title">
       <header class="project__header">
         <span class="project__number" aria-hidden="true">01</span>
         <div>
           <p class="chip-label">Digital Logic</p>
           <h2 class="project__title" id="logic-gates-title">Logic Gates</h2>
-          <p class="project__subtitle">OR Gate</p>
+          <p class="project__subtitle">AND, OR and NOT Gates</p>
         </div>
         <div class="project__art" aria-hidden="true">
           <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 22H38M8 38H38M78 30H112"/><path d="M32 12Q46 30 32 48Q62 48 78 30Q62 12 32 12Z"/><circle cx="8" cy="22" r="2.5" fill="currentColor"/><circle cx="8" cy="38" r="2.5" fill="currentColor"/><circle cx="112" cy="30" r="2.5" fill="currentColor"/></svg>
@@ -82,67 +100,89 @@
       </header>
 
       <div class="project__body">
-        <div class="tabs" data-tabs data-tabs-label="Logic Gates project details">
-          <div class="tabs__panel" id="lg-overview">
-            <h3 class="tabs__heading">Overview</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The project overview and objectives will be added here.</p></div>
+        <div class="project__media" data-reveal>
+          <div class="video" data-video data-video-id="5c5RCa7e318" data-video-title="Logic Gates project video">
+            <a class="video__facade" href="https://www.youtube.com/watch?v=5c5RCa7e318" aria-label="Play the Logic Gates project video">
+              <img class="video__thumb" src="https://i.ytimg.com/vi/5c5RCa7e318/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/5c5RCa7e318/hqdefault.jpg 480w, https://i.ytimg.com/vi/5c5RCa7e318/maxresdefault.jpg 1280w" sizes="(max-width: 900px) 100vw, 620px" alt="" width="1280" height="720" loading="lazy">
+              <span class="video__fallback" aria-hidden="true"><svg width="120" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 22H38M8 38H38M78 30H112"/><path d="M32 12Q46 30 32 48Q62 48 78 30Q62 12 32 12Z"/></svg>Project video</span>
+              <span class="video__badge" aria-hidden="true">Project video</span>
+              <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            </a>
           </div>
-          <div class="tabs__panel" id="lg-tools">
-            <h3 class="tabs__heading">Tools &amp; Skills</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The technologies, tools and skills used will be listed here.</p></div>
-          </div>
-          <div class="tabs__panel" id="lg-contribution">
-            <h3 class="tabs__heading">My Contribution</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">My personal contribution will be described here.</p></div>
-          </div>
-          <div class="tabs__panel" id="lg-learning">
-            <h3 class="tabs__heading">Challenges &amp; Learning</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">Challenges and learning outcomes will be described here.</p></div>
+          <div class="video-links">
+            <a class="btn btn--outline" href="https://youtu.be/5c5RCa7e318" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
+              Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a class="btn btn--ghost" href="https://dai.ly/xbp4yda" target="_blank" rel="noopener noreferrer">
+              Dailymotion alternative
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
 
-        <div class="gallery">
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/logic-gates-1.jpg" alt="Logic Gates project, photo 1" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+        <div class="project__info" data-reveal style="--reveal-delay: 80ms">
+          <div>
+            <h3 class="info-label">Team project</h3>
+            <p class="info-text">Our team constructed AND, OR and NOT logic gates to demonstrate fundamental digital logic operations and Boolean logic principles.</p>
+          </div>
+
+          <div class="contribution">
+            <div class="contribution__head">
+              <h3 class="contribution__title">My Contribution</h3>
+              <div class="share" role="img" aria-label="My share of the project: 25 percent, an equal share among 4 team members">
+                <span class="share__meter" aria-hidden="true"><span class="share__segments"><span class="share__segment share__segment--mine"></span><span class="share__segment"></span><span class="share__segment"></span><span class="share__segment"></span></span><span class="share__value">25%</span></span>
+                <span class="share__caption" aria-hidden="true">Equal share · 1 of 4 members</span>
+              </div>
             </div>
-          </figure>
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/logic-gates-2.jpg" alt="Logic Gates project, photo 2" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
-            </div>
-          </figure>
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/logic-gates-3.jpg" alt="Logic Gates project, photo 3" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
-            </div>
-          </figure>
+            <ul class="contribution__list">
+              <li>Constructed the OR gate together with Sinan Tahirov.</li>
+              <li>Helped explain how the OR gate works in the project video.</li>
+              <li>Helped record the project video.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="info-label">Skills</h3>
+            <ul class="tag-list">
+              <li class="tag">Digital logic</li>
+              <li class="tag">Boolean logic</li>
+              <li class="tag">Circuit construction</li>
+              <li class="tag">Technical communication</li>
+              <li class="tag">Teamwork</li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <!-- Interactive OR gate: demonstrates standard OR logic (Y = A OR B) -->
-      <div class="or-sim" data-or-sim>
+      <!-- Interactive simulator: standard AND / OR / NOT logic, the three
+           gates the team built. OR (my gate) is selected first. -->
+      <div class="gate-sim" data-gate-sim>
         <div>
           <p class="chip-label">Interactive</p>
-          <h3 class="or-sim__title">Try the OR gate</h3>
-          <p class="or-sim__text">Switch the inputs on and off. An OR gate outputs 1 when at least one of its inputs is 1.</p>
-          <div class="or-sim__controls">
-            <button class="or-sim__input" type="button" data-input="a" aria-pressed="false">Input A = <span data-value>0</span><span class="or-sim__switch" aria-hidden="true"></span></button>
-            <button class="or-sim__input" type="button" data-input="b" aria-pressed="false">Input B = <span data-value>0</span><span class="or-sim__switch" aria-hidden="true"></span></button>
+          <h3 class="gate-sim__title">Try the logic gates</h3>
+          <p class="gate-sim__text">Our team built AND, OR and NOT gates. Choose a gate and switch its inputs to see how it responds. OR is the gate I helped construct.</p>
+          <div class="gate-sim__gates" role="group" aria-label="Choose a gate" data-js-only hidden>
+            <button class="gate-sim__gate" type="button" data-gate="AND" aria-pressed="false">AND</button>
+            <button class="gate-sim__gate" type="button" data-gate="OR" aria-pressed="true">OR</button>
+            <button class="gate-sim__gate" type="button" data-gate="NOT" aria-pressed="false">NOT</button>
           </div>
-          <p class="or-sim__output" aria-live="polite">Output Y = <strong data-output>0</strong></p>
-          <div class="or-sim__diagram" aria-hidden="true">
+          <div class="gate-sim__controls" data-js-only hidden>
+            <button class="gate-sim__input" type="button" data-input="a" aria-pressed="false">Input A = <span data-value>0</span><span class="gate-sim__switch" aria-hidden="true"></span></button>
+            <button class="gate-sim__input" type="button" data-input="b" aria-pressed="false">Input B = <span data-value>0</span><span class="gate-sim__switch" aria-hidden="true"></span></button>
+          </div>
+          <p class="gate-sim__output" aria-live="polite" data-js-only hidden>Output Y = <strong data-output>0</strong></p>
+          <div class="gate-sim__diagram" aria-hidden="true">
             <svg viewBox="0 0 170 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
               <path class="wire wire-a" d="M16 28H49"/>
               <path class="wire wire-b" d="M16 52H49"/>
-              <path d="M42 14Q60 40 42 66Q84 66 108 40Q84 14 42 14Z"/>
+              <path class="gate-body" d="M42 14Q60 40 42 66Q84 66 108 40Q84 14 42 14Z"/>
+              <circle class="gate-bubble" cx="103" cy="40" r="5" style="display: none"/>
               <path class="wire wire-y" d="M108 40H146"/>
               <circle class="led" cx="154" cy="40" r="7"/>
-              <text x="2" y="32" stroke="none">A</text>
-              <text x="2" y="56" stroke="none">B</text>
+              <text class="label-a" x="2" y="32" stroke="none">A</text>
+              <text class="label-b" x="2" y="56" stroke="none">B</text>
               <text x="150" y="64" stroke="none">Y</text>
             </svg>
           </div>
@@ -161,7 +201,7 @@
     </section>
 
     <!-- ============ Project 02: Hour of Code ============ -->
-    <section class="project container" id="hour-of-code" aria-labelledby="hour-of-code-title">
+    <section class="project project--code container" id="hour-of-code" aria-labelledby="hour-of-code-title">
       <header class="project__header">
         <span class="project__number" aria-hidden="true">02</span>
         <div>
@@ -175,56 +215,80 @@
       </header>
 
       <div class="project__body">
-        <div class="tabs" data-tabs data-tabs-label="Hour of Code project details">
-          <div class="tabs__panel" id="hoc-overview">
-            <h3 class="tabs__heading">Overview</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The project overview and objectives will be added here.</p></div>
+        <div class="project__media" data-reveal>
+          <div class="video" data-video data-video-id="-L8_PZzoUCA" data-video-title="Hour of Code project video">
+            <a class="video__facade" href="https://www.youtube.com/watch?v=-L8_PZzoUCA" aria-label="Play the Hour of Code project video">
+              <img class="video__thumb" src="https://i.ytimg.com/vi/-L8_PZzoUCA/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/-L8_PZzoUCA/hqdefault.jpg 480w, https://i.ytimg.com/vi/-L8_PZzoUCA/maxresdefault.jpg 1280w" sizes="(max-width: 900px) 100vw, 620px" alt="" width="1280" height="720" loading="lazy">
+              <span class="video__fallback" aria-hidden="true"><svg width="120" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="8" width="60" height="38" rx="3"/><path d="M50 20l-7 7 7 7M70 20l7 7-7 7M63 17l-6 20"/></svg>Project video</span>
+              <span class="video__badge" aria-hidden="true">Project video</span>
+              <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            </a>
           </div>
-          <div class="tabs__panel" id="hoc-tools">
-            <h3 class="tabs__heading">Tools &amp; Skills</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The technologies, tools and skills used will be listed here.</p></div>
-          </div>
-          <div class="tabs__panel" id="hoc-contribution">
-            <h3 class="tabs__heading">My Contribution</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">My personal contribution will be described here.</p></div>
-          </div>
-          <div class="tabs__panel" id="hoc-learning">
-            <h3 class="tabs__heading">Challenges &amp; Learning</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">Challenges and learning outcomes will be described here.</p></div>
+          <div class="video-links">
+            <a class="btn btn--outline" href="https://youtu.be/-L8_PZzoUCA" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
+              Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a class="btn btn--ghost" href="https://dai.ly/xc2kef2" target="_blank" rel="noopener noreferrer">
+              Dailymotion alternative
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
 
-        <div class="gallery">
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/hour-of-code-1.jpg" alt="Hour of Code project, photo 1" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+        <div class="project__info" data-reveal style="--reveal-delay: 80ms">
+          <div>
+            <h3 class="info-label">Team project</h3>
+            <p class="info-text">Our team organized an English-language Hour of Code event for 18 eighth-grade students at School No. 6. The event introduced students to programming and computational thinking through interactive activities using the Bug Arena game.</p>
+            <!-- Event at a glance -->
+            <dl class="stats">
+              <div class="stat"><dt class="stat__label">Participants</dt><dd class="stat__value">18</dd></div>
+              <div class="stat"><dt class="stat__label">Students</dt><dd class="stat__value">8th grade</dd></div>
+              <div class="stat"><dt class="stat__label">Venue</dt><dd class="stat__value">School No. 6</dd></div>
+              <div class="stat"><dt class="stat__label">Language</dt><dd class="stat__value">English</dd></div>
+            </dl>
+          </div>
+
+          <div class="contribution">
+            <div class="contribution__head">
+              <h3 class="contribution__title">My Contribution</h3>
+              <div class="share" role="img" aria-label="My share of the project: 25 percent, an equal share among 4 team members">
+                <span class="share__meter" aria-hidden="true"><span class="share__segments"><span class="share__segment share__segment--mine"></span><span class="share__segment"></span><span class="share__segment"></span><span class="share__segment"></span></span><span class="share__value">25%</span></span>
+                <span class="share__caption" aria-hidden="true">Equal share · 1 of 4 members</span>
+              </div>
             </div>
-          </figure>
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/hour-of-code-2.jpg" alt="Hour of Code project, photo 2" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
-            </div>
-          </figure>
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/hour-of-code-3.jpg" alt="Hour of Code project, photo 3" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
-            </div>
-          </figure>
+            <ul class="contribution__list">
+              <li>Communicated with communities and secured the school for the event.</li>
+              <li>Assisted students during the coding activities.</li>
+              <li>Helped record the project video.</li>
+              <li>Took part in narrating the project video.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="info-label">Skills</h3>
+            <ul class="tag-list">
+              <li class="tag">Community outreach</li>
+              <li class="tag">Event organization</li>
+              <li class="tag">Communication</li>
+              <li class="tag">Coding education</li>
+              <li class="tag">Problem-solving</li>
+              <li class="tag">Teamwork</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ Project 03: Robotics ============ -->
-    <section class="project container" id="robotics" aria-labelledby="robotics-title">
+    <!-- ============ Project 03: Line-Following Robot ============ -->
+    <section class="project project--robot container" id="robotics" aria-labelledby="robotics-title">
       <header class="project__header">
         <span class="project__number" aria-hidden="true">03</span>
         <div>
           <p class="chip-label">Robotics · Sensors</p>
-          <h2 class="project__title" id="robotics-title">Robotics</h2>
-          <p class="project__subtitle">Color Sensor Testing</p>
+          <h2 class="project__title" id="robotics-title">Line-Following Robot</h2>
+          <p class="project__subtitle">Colour Sensor and PD Control</p>
         </div>
         <div class="project__art" aria-hidden="true">
           <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 30H40M80 22H112M80 38H112"/><rect x="40" y="12" width="40" height="36" rx="4"/><circle cx="60" cy="30" r="9"/><circle cx="60" cy="30" r="3" fill="currentColor"/><circle cx="112" cy="22" r="2.5" fill="currentColor"/><circle cx="112" cy="38" r="2.5" fill="currentColor"/><circle cx="8" cy="30" r="2.5" fill="currentColor"/></svg>
@@ -232,44 +296,76 @@
       </header>
 
       <div class="project__body">
-        <div class="tabs" data-tabs data-tabs-label="Robotics project details">
-          <div class="tabs__panel" id="rob-overview">
-            <h3 class="tabs__heading">Overview</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The project overview and objectives will be added here.</p></div>
+        <div class="project__media" data-reveal>
+          <div class="video" data-video data-video-id="U5otQ8nl5P4" data-video-title="Line-Following Robot project video">
+            <a class="video__facade" href="https://www.youtube.com/watch?v=U5otQ8nl5P4" aria-label="Play the Line-Following Robot project video">
+              <img class="video__thumb" src="https://i.ytimg.com/vi/U5otQ8nl5P4/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/U5otQ8nl5P4/hqdefault.jpg 480w, https://i.ytimg.com/vi/U5otQ8nl5P4/maxresdefault.jpg 1280w" sizes="(max-width: 900px) 100vw, 620px" alt="" width="1280" height="720" loading="lazy">
+              <span class="video__fallback" aria-hidden="true"><svg width="120" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="40" y="12" width="40" height="36" rx="4"/><circle cx="60" cy="30" r="9"/><path d="M8 30H40M80 22H112M80 38H112"/></svg>Project video</span>
+              <span class="video__badge" aria-hidden="true">Project video</span>
+              <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            </a>
           </div>
-          <div class="tabs__panel" id="rob-tools">
-            <h3 class="tabs__heading">Tools &amp; Skills</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The technologies, tools and skills used will be listed here.</p></div>
-          </div>
-          <div class="tabs__panel" id="rob-contribution">
-            <h3 class="tabs__heading">My Contribution</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">My personal contribution will be described here.</p></div>
-          </div>
-          <div class="tabs__panel" id="rob-learning">
-            <h3 class="tabs__heading">Challenges &amp; Learning</h3>
-            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">Challenges and learning outcomes will be described here.</p></div>
+          <div class="video-links">
+            <a class="btn btn--outline" href="https://youtu.be/U5otQ8nl5P4" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
+              Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
 
-        <div class="gallery">
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/robotics-1.jpg" alt="Robotics project, photo 1" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+        <div class="project__info" data-reveal style="--reveal-delay: 80ms">
+          <div>
+            <h3 class="info-label">Team project</h3>
+            <p class="info-text">Our team developed a line-following robot using a colour sensor, reflected-light intensity measurements, motor speed adjustments and a proportional-derivative (PD) control algorithm.</p>
+          </div>
+
+          <div class="contribution">
+            <div class="contribution__head">
+              <h3 class="contribution__title">My Contribution</h3>
+              <div class="share" role="img" aria-label="My share of the project: 25 percent, an equal share among 4 team members">
+                <span class="share__meter" aria-hidden="true"><span class="share__segments"><span class="share__segment share__segment--mine"></span><span class="share__segment"></span><span class="share__segment"></span><span class="share__segment"></span></span><span class="share__value">25%</span></span>
+                <span class="share__caption" aria-hidden="true">Equal share · 1 of 4 members</span>
+              </div>
             </div>
-          </figure>
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/robotics-2.jpg" alt="Robotics project, photo 2" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
-            </div>
-          </figure>
-          <figure class="media-slot" data-photo-frame>
-            <div class="media-slot__frame">
-              <img src="assets/images/projects/robotics-3.jpg" alt="Robotics project, photo 3" width="1200" height="900" loading="lazy">
-              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
-            </div>
-          </figure>
+            <ul class="contribution__list">
+              <li>Tested the colour sensor.</li>
+              <li>Helped with troubleshooting.</li>
+              <li>Explained the challenges encountered during development.</li>
+              <li>Helped record the project video.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="info-label">Skills</h3>
+            <ul class="tag-list">
+              <li class="tag">Robotics</li>
+              <li class="tag">Colour sensor testing</li>
+              <li class="tag">Sensor calibration</li>
+              <li class="tag">Troubleshooting</li>
+              <li class="tag">Feedback control</li>
+              <li class="tag">Technical problem-solving</li>
+              <li class="tag">Teamwork</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- How the team's program works, and the challenge the team faced -->
+      <div class="robot-extra">
+        <div data-reveal>
+          <h3 class="info-label">How the program works</h3>
+          <ol class="flow">
+            <li class="flow__step"><span class="flow__num" aria-hidden="true">01</span>Calibrates the sensor on black and white surfaces</li>
+            <li class="flow__step"><span class="flow__num" aria-hidden="true">02</span>Follows the edge of the black line</li>
+            <li class="flow__step"><span class="flow__num" aria-hidden="true">03</span>Adjusts motor speeds around corners</li>
+            <li class="flow__step"><span class="flow__num" aria-hidden="true">04</span>Moves across wide black areas</li>
+            <li class="flow__step"><span class="flow__num" aria-hidden="true">05</span>Stops when it detects the end of the line</li>
+          </ol>
+        </div>
+        <div class="challenge" data-reveal style="--reveal-delay: 80ms">
+          <h3 class="info-label">Challenge</h3>
+          <p class="info-text">Electricity and internet disruptions led to the cancellation of a scheduled laboratory session, reducing the time available for development and testing.</p>
+          <p class="info-text">Despite these limitations, our team worked together to meet the project requirements within the available time and resources.</p>
         </div>
       </div>
     </section>

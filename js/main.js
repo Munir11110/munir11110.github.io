@@ -6,7 +6,6 @@
 //   3. Animated circuit-board background
 //   4. Scroll reveal
 //   5. Photo frame fallback
-//   6. Accessible tabs
 //
 // Active-page highlighting needs no JavaScript: each page marks its own
 // link with aria-current="page" in the HTML, and the CSS styles it.
@@ -401,90 +400,10 @@
     });
   }
 
-  // ------------------------------------------------------------------------
-  // 6. ACCESSIBLE TABS
-  // Markup: <div data-tabs data-tabs-label="...">, containing several
-  // <div class="tabs__panel" id="..."> that each start with an
-  // <h3 class="tabs__heading">. The tab buttons are created here from those
-  // headings, so the HTML has no duplicated labels. Without JavaScript the
-  // panels simply appear one after another.
-  //
-  // Follows the WAI-ARIA tabs pattern: role="tablist"/"tab"/"tabpanel",
-  // aria-selected, and arrow / Home / End keys to move between tabs.
-  // ------------------------------------------------------------------------
-  function initTabs() {
-    document.querySelectorAll("[data-tabs]").forEach(function (container) {
-      const panels = Array.from(container.querySelectorAll(":scope > .tabs__panel"));
-      if (panels.length < 2) return;
-
-      const list = document.createElement("div");
-      list.className = "tabs__list";
-      list.setAttribute("role", "tablist");
-      list.setAttribute("aria-label", container.dataset.tabsLabel || "Sections");
-
-      const tabs = panels.map(function (panel, index) {
-        const heading = panel.querySelector(".tabs__heading");
-        const tab = document.createElement("button");
-        tab.type = "button";
-        tab.className = "tabs__tab";
-        tab.id = panel.id + "-tab";
-        tab.setAttribute("role", "tab");
-        tab.setAttribute("aria-controls", panel.id);
-        tab.textContent = heading ? heading.textContent : "Section " + (index + 1);
-
-        panel.setAttribute("role", "tabpanel");
-        panel.setAttribute("aria-labelledby", tab.id);
-        panel.tabIndex = 0;
-        // The tab now shows the label; keep the heading for screen readers only
-        if (heading) heading.classList.add("visually-hidden");
-
-        list.appendChild(tab);
-        return tab;
-      });
-
-      container.insertBefore(list, panels[0]);
-      container.classList.add("is-enhanced");
-
-      function selectTab(index, moveFocus) {
-        tabs.forEach(function (tab, i) {
-          const isSelected = i === index;
-          tab.setAttribute("aria-selected", String(isSelected));
-          tab.tabIndex = isSelected ? 0 : -1;  // only the active tab is in the Tab order
-          panels[i].hidden = !isSelected;
-        });
-        if (moveFocus) tabs[index].focus();
-      }
-
-      tabs.forEach(function (tab, index) {
-        tab.addEventListener("click", function () {
-          selectTab(index, false);
-        });
-      });
-
-      // Keyboard: Left/Right arrows cycle, Home/End jump to first/last
-      list.addEventListener("keydown", function (event) {
-        const current = tabs.indexOf(document.activeElement);
-        if (current === -1) return;
-        let next = null;
-        if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
-        else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
-        else if (event.key === "Home") next = 0;
-        else if (event.key === "End") next = tabs.length - 1;
-        if (next !== null) {
-          event.preventDefault();
-          selectTab(next, true);
-        }
-      });
-
-      selectTab(0, false);
-    });
-  }
-
   // Run everything once the HTML has loaded
   initMobileMenu();
   updateFooterYear();
   initCircuitBackground();
   initScrollReveal();
   initPhotoFallback();
-  initTabs();
 })();

@@ -352,25 +352,6 @@
   color: var(--color-text-muted);
 }
 
-/* Small tags, e.g. "Java", "Python" */
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: 0;
-  list-style: none;
-}
-
-.tag {
-  padding: 0.2rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text);
-  background: rgba(62, 224, 255, 0.05);
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
-}
-
 
 /* 5. PROJECT PREVIEWS ------------------------------------------------------ */
 .project-grid {

@@ -129,6 +129,12 @@ svg {
   max-width: 100%;
 }
 
+/* Elements with the hidden attribute stay hidden, even if a class gives
+   them display: flex or grid */
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -541,6 +547,26 @@ main {
 
 .datasheet dd {
   color: var(--color-text);
+}
+
+/* Tags ------------------------------------------------------------------
+   Small labels such as skills. Markup: <ul class="tag-list"><li class="tag"> */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text);
+  background: rgba(62, 224, 255, 0.05);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
 }
 
 /* Section headings shared by content pages */

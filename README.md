@@ -14,15 +14,27 @@ Built with HTML, CSS and vanilla JavaScript. Published on GitHub Pages: https://
 ├── projects.html     Projects page
 ├── journey.html      Interactive gamified résumé (bonus)
 ├── css/
-│   ├── style.css     Shared styles for all pages
-│   └── journey.css   Styles for the journey page only
+│   ├── style.css     Shared styles for all pages (design tokens, nav, footer)
+│   ├── home.css      Home page only
+│   ├── about.css     About page only
+│   ├── projects.css  Projects page only
+│   └── journey.css   Journey page only
 ├── js/
 │   ├── main.js       Shared behaviour for all pages
+│   ├── projects.js   Logic gate simulator and click-to-play videos
 │   └── journey.js    Game logic for the journey page
 └── assets/
-    ├── images/       Photographs
+    ├── images/       Photographs (profile.jpg)
     └── icons/        SVG icons (mh-monogram.svg: logo and favicon)
 ```
+
+## Projects page
+
+Each of the three team projects uses its YouTube video as the main visual
+evidence. A video starts as a thumbnail with a play button; the player
+(privacy-enhanced `youtube-nocookie.com`) only loads when the visitor clicks,
+and nothing autoplays on page load. Without JavaScript the preview is a normal
+link to YouTube, and a styled panel replaces any thumbnail that fails to load.
 
 ## Design system
 
