@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,12 +47,190 @@
 
   <!-- ================= Page content ================= -->
   <main id="main">
-    <!-- TEMPORARY heading: replaced when the Home page is built -->
-    <section class="page-intro container">
-      <p class="chip-label">U1 · Home</p>
-      <h1 class="page-title">Home</h1>
-      <div class="chip-frame">
-        <p class="page-note">Temporary placeholder. The Home page content will be built in an upcoming stage.</p>
+    <!-- ============ Hero: introduction + photo ============ -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__grid">
+
+        <div class="hero__content">
+          <p class="chip-label">U1 · Electrical Engineering · ADA University</p>
+          <h1 class="hero__title" id="hero-title">Hi, I'm <span class="hero__name">Munir Hazi.</span></h1>
+          <p class="hero__subtitle">Electrical Engineering Student<span class="hero__divider" aria-hidden="true">|</span>Aspiring Semiconductor Engineer</p>
+          <p class="hero__intro">I am an Electrical Engineering student at ADA University with a strong interest in semiconductor technology and chip design. Having studied at nine different schools, including two years in the United States, I have developed adaptability and an appreciation for different perspectives. Beyond engineering, I am passionate about programming, sports and continuous personal development.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="projects.html">
+              Explore My Projects
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--outline" href="journey.html">Interactive Resume</a>
+            <a class="btn btn--ghost" href="https://github.com/Munir11110" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              View GitHub
+              <span class="visually-hidden">(opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <!-- Photo frame styled as a microchip. js/main.js shows the
+               placeholder if assets/images/profile.jpg is missing. -->
+          <figure class="chip-photo" data-photo-frame>
+            <div class="chip-photo__pins" aria-hidden="true"></div>
+            <div class="chip-photo__package">
+              <span class="chip-photo__marking chip-photo__marking--top" aria-hidden="true">U1</span>
+              <div class="chip-photo__die">
+                <img src="assets/images/profile.jpg" alt="Portrait of Munir Hazi" width="800" height="1000">
+                <div class="chip-photo__fallback" aria-hidden="true">
+                  <img src="assets/icons/mh-monogram.svg" alt="" width="96" height="96">
+                  <span>Photo coming soon</span>
+                </div>
+                <div class="chip-photo__scan" aria-hidden="true"></div>
+              </div>
+              <span class="chip-photo__marking chip-photo__marking--bottom" aria-hidden="true">EE · 2030</span>
+            </div>
+          </figure>
+
+          <!-- Quick facts, styled like a component datasheet -->
+          <dl class="datasheet">
+            <div class="datasheet__row"><dt>Born</dt><dd>Baku, Azerbaijan</dd></div>
+            <div class="datasheet__row"><dt>Origin</dt><dd>Qubadli, Azerbaijan</dd></div>
+            <div class="datasheet__row"><dt>Schools</dt><dd>9, including 2 years in the United States</dd></div>
+            <div class="datasheet__row"><dt>Class</dt><dd>2030</dd></div>
+          </dl>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ Overview cards ============ -->
+    <section class="section container" aria-labelledby="overview-title">
+      <div class="section-head">
+        <div>
+          <p class="chip-label">U2 · Overview</p>
+          <h2 class="section-title" id="overview-title">At a glance</h2>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__index" aria-hidden="true">01</span>
+          <div class="spec-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>
+          </div>
+          <h3 class="spec-card__label">Education</h3>
+          <p class="spec-card__title">ADA University</p>
+          <p class="spec-card__text">Electrical Engineering · Class of 2030</p>
+        </article>
+
+        <article class="spec-card" data-reveal style="--reveal-delay: 80ms">
+          <span class="spec-card__index" aria-hidden="true">02</span>
+          <div class="spec-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+          </div>
+          <h3 class="spec-card__label">Technical Skills</h3>
+          <p class="spec-card__title">Programming</p>
+          <ul class="tag-list" aria-label="Programming languages">
+            <li class="tag">Java</li>
+            <li class="tag">Python</li>
+          </ul>
+        </article>
+
+        <article class="spec-card" data-reveal style="--reveal-delay: 160ms">
+          <span class="spec-card__index" aria-hidden="true">03</span>
+          <div class="spec-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="10" height="10" rx="1"/><rect x="10" y="10" width="4" height="4"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
+          </div>
+          <h3 class="spec-card__label">Career Focus</h3>
+          <p class="spec-card__title">Semiconductor Technology and Chip Design</p>
+        </article>
+
+        <article class="spec-card" data-reveal style="--reveal-delay: 240ms">
+          <span class="spec-card__index" aria-hidden="true">04</span>
+          <div class="spec-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>
+          </div>
+          <h3 class="spec-card__label">Interests</h3>
+          <p class="spec-card__title">Sports and Fitness</p>
+          <ul class="tag-list" aria-label="Interests">
+            <li class="tag">Football</li>
+            <li class="tag">Basketball</li>
+            <li class="tag">Brazilian Jiu-Jitsu</li>
+            <li class="tag">Fitness</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Project previews ============ -->
+    <section class="section container" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div>
+          <p class="chip-label">U3 · SITE 1101</p>
+          <h2 class="section-title" id="projects-title">Featured Projects</h2>
+        </div>
+        <a class="btn btn--ghost" href="projects.html">
+          View all projects
+          <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="project-grid">
+        <a class="project-card" href="projects.html#logic-gates" data-reveal>
+          <div class="project-card__schematic" aria-hidden="true">
+            <!-- OR gate symbol: two inputs, one output -->
+            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path class="draw" d="M8 22H38M8 38H38M78 30H112"/>
+              <path class="draw" d="M32 12Q46 30 32 48Q62 48 78 30Q62 12 32 12Z"/>
+              <circle cx="8" cy="22" r="2.5" fill="currentColor"/>
+              <circle cx="8" cy="38" r="2.5" fill="currentColor"/>
+              <circle cx="112" cy="30" r="2.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <p class="project-card__number">PROJECT 01</p>
+            <h3 class="project-card__title">Logic Gates</h3>
+            <p class="project-card__subtitle">OR Gate</p>
+            <span class="project-card__link">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects.html#hour-of-code" data-reveal style="--reveal-delay: 80ms">
+          <div class="project-card__schematic" aria-hidden="true">
+            <!-- Monitor with code brackets -->
+            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path class="draw" d="M8 27H30M90 27H112"/>
+              <rect class="draw" x="30" y="8" width="60" height="38" rx="3"/>
+              <path class="draw" d="M52 46v6M68 46v6M44 52h32"/>
+              <path class="draw" d="M50 20l-7 7 7 7M70 20l7 7-7 7M63 17l-6 20"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <p class="project-card__number">PROJECT 02</p>
+            <h3 class="project-card__title">Hour of Code</h3>
+            <p class="project-card__subtitle">School No. 6</p>
+            <span class="project-card__link">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects.html#robotics" data-reveal style="--reveal-delay: 160ms">
+          <div class="project-card__schematic" aria-hidden="true">
+            <!-- Colour sensor module with signal lines -->
+            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path class="draw" d="M8 30H40M80 22H112M80 38H112"/>
+              <rect class="draw" x="40" y="12" width="40" height="36" rx="4"/>
+              <circle class="draw" cx="60" cy="30" r="9"/>
+              <circle cx="60" cy="30" r="3" fill="currentColor"/>
+              <circle cx="112" cy="22" r="2.5" fill="currentColor"/>
+              <circle cx="112" cy="38" r="2.5" fill="currentColor"/>
+              <circle cx="8" cy="30" r="2.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="project-card__body">
+            <p class="project-card__number">PROJECT 03</p>
+            <h3 class="project-card__title">Robotics</h3>
+            <p class="project-card__subtitle">Color Sensor Testing</p>
+            <span class="project-card__link">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
       </div>
     </section>
   </main>

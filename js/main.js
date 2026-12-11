@@ -4,6 +4,8 @@
 //   1. Mobile navigation menu
 //   2. Footer year
 //   3. Animated circuit-board background
+//   4. Scroll reveal
+//   5. Photo frame fallback
 //
 // Active-page highlighting needs no JavaScript: each page marks its own
 // link with aria-current="page" in the HTML, and the CSS styles it.
@@ -347,8 +349,57 @@
     });
   }
 
+  // ------------------------------------------------------------------------
+  // 4. SCROLL REVEAL
+  // Elements marked data-reveal fade up when they scroll into view.
+  // Only elements that start BELOW the screen are hidden, so nothing that
+  // is already visible flickers on page load. Skipped for reduced motion.
+  // ------------------------------------------------------------------------
+  function initScrollReveal() {
+    const items = document.querySelectorAll("[data-reveal]");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (items.length === 0 || prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("is-hidden");
+          observer.unobserve(entry.target);  // reveal once only
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+    items.forEach(function (item) {
+      if (item.getBoundingClientRect().top > window.innerHeight) {
+        item.classList.add("is-hidden");
+        observer.observe(item);
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 5. PHOTO FRAME FALLBACK
+  // If the photo inside a [data-photo-frame] cannot load (for example, it
+  // has not been added yet), add .is-missing so CSS shows a placeholder
+  // instead of a broken-image icon.
+  // ------------------------------------------------------------------------
+  function initPhotoFallback() {
+    document.querySelectorAll("[data-photo-frame]").forEach(function (frame) {
+      const image = frame.querySelector("img");
+      if (!image) return;
+      function markMissing() {
+        frame.classList.add("is-missing");
+      }
+      // The image may already have failed before this script ran
+      if (image.complete && image.naturalWidth === 0) markMissing();
+      else image.addEventListener("error", markMissing);
+    });
+  }
+
   // Run everything once the HTML has loaded
   initMobileMenu();
   updateFooterYear();
   initCircuitBackground();
+  initScrollReveal();
+  initPhotoFallback();
 })();
