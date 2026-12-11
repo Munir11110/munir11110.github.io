@@ -21,8 +21,17 @@ Built with HTML, CSS and vanilla JavaScript. Published on GitHub Pages: https://
 │   └── journey.js    Game logic for the journey page
 └── assets/
     ├── images/       Photographs
-    └── icons/        SVG icons
+    └── icons/        SVG icons (mh-monogram.svg: logo and favicon)
 ```
+
+## Design system
+
+All colours, fonts, spacing and animation timings are defined once as CSS custom
+properties at the top of `css/style.css`. The visual language is based on
+electrical engineering: PCB traces, IC-package frames with pins, and
+datasheet-style labels. The animated circuit background is drawn on a
+`<canvas>` by `js/main.js`; it pauses in hidden tabs and stays still for users
+who prefer reduced motion.
 
 ## Running locally
 

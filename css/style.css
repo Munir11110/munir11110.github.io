@@ -1,10 +1,637 @@
 /* ==========================================================================
-   style.css: shared styles for every page
-   Sections (filled in during later stages):
-     1. Design tokens (colours, fonts, spacing as CSS custom properties)
-     2. Reset and base typography
-     3. Layout: navigation bar, main content, footer
-     4. Reusable components (cards, buttons, icons)
-     5. Page-specific sections (home, about, projects)
-     6. Responsive breakpoints
+   style.css: shared design system for every page
+
+   Contents
+     1. Design tokens (CSS custom properties)
+     2. Reset and base styles
+     3. Animated circuit background
+     4. Accessibility helpers
+     5. Navigation bar
+     6. Main content and temporary page headings
+     7. Components: chip frame
+     8. Footer
+     9. Page transitions and entrance animation
+    10. Responsive: tablet and mobile
+    11. Reduced motion
    ========================================================================== */
+
+
+/* 1. DESIGN TOKENS ---------------------------------------------------------
+   Every colour, font, size and timing used on the site is defined here once.
+   Changing a value here updates the whole website. */
+:root {
+  /* Backgrounds */
+  --color-bg:            #04060b;  /* near black */
+  --color-bg-navy:       #081226;  /* deep navy */
+  --color-surface:       rgba(10, 20, 40, 0.55);  /* translucent panels */
+
+  /* Text */
+  --color-text:          #e4ecf7;
+  --color-text-muted:    #8b9bb4;
+  --color-text-dim:      #56657d;
+
+  /* Accents */
+  --color-cyan:          #3ee0ff;  /* electric cyan: primary accent */
+  --color-blue:          #2f7bff;  /* electric blue: secondary accent */
+  --color-cyan-soft:     rgba(62, 224, 255, 0.10);
+
+  /* Lines and borders */
+  --color-border:        rgba(120, 170, 230, 0.14);
+  --color-border-glow:   rgba(62, 224, 255, 0.45);
+
+  /* Circuit background (read by js/main.js) */
+  --color-trace:         rgba(70, 140, 210, 0.13);
+  --color-pulse:         #3ee0ff;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-2xl:  clamp(2.25rem, 1.5rem + 3.5vw, 4rem);  /* grows with screen width */
+
+  /* Spacing scale (multiples of 4px) */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-width: 72rem;
+  --container-padding: var(--space-6);
+  --nav-height: 4.25rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Glow effects */
+  --glow-sm: 0 0 0 1px var(--color-border-glow), 0 0 14px rgba(62, 224, 255, 0.12);
+  --glow-md: 0 0 0 1px var(--color-border-glow), 0 0 28px rgba(62, 224, 255, 0.20);
+
+  /* Motion */
+  --ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast:   150ms;
+  --duration-base:   250ms;
+  --duration-slow:   600ms;
+}
+
+
+/* 2. RESET AND BASE -------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* Column layout keeps the footer at the bottom on short pages */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-cyan);
+  color: var(--color-bg);
+}
+
+/* Visible focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Centred content column used by header, main and footer */
+.container {
+  width: min(100% - 2 * var(--container-padding), var(--container-width));
+  margin-inline: auto;
+}
+
+
+/* 3. ANIMATED CIRCUIT BACKGROUND -------------------------------------------
+   A fixed <canvas> behind all content. Its CSS background provides the navy
+   glow; js/main.js draws the circuit traces and moving signals on top.
+   Without JavaScript, the gradient alone is still shown. */
+.circuit-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(47, 123, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 100% 100%, rgba(62, 224, 255, 0.06), transparent 70%),
+    linear-gradient(180deg, var(--color-bg-navy) 0%, var(--color-bg) 60%);
+}
+
+
+/* 4. ACCESSIBILITY HELPERS ------------------------------------------------- */
+
+/* "Skip to content" link: hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  color: var(--color-bg);
+  background: var(--color-cyan);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+
+/* 5. NAVIGATION BAR -------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(4, 6, 11, 0.65);
+  backdrop-filter: blur(14px) saturate(140%);           /* glass effect */
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--color-border);
+  view-transition-name: site-header;  /* keeps the nav still during page transitions */
+}
+
+/* Thin glowing "signal line" along the bottom edge */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-cyan) 50%, transparent);
+  opacity: 0.35;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: var(--nav-height);
+}
+
+/* Brand: monogram + name */
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav__logo {
+  width: 36px;
+  height: 36px;
+  transition: filter var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.nav__brand:hover .nav__logo {
+  filter: drop-shadow(0 0 6px rgba(62, 224, 255, 0.6));
+  transform: rotate(90deg);  /* a chip rotated on the board */
+}
+
+.nav__name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Links */
+.nav__menu {
+  display: flex;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-base) var(--ease-out),
+              background-color var(--duration-base) var(--ease-out);
+}
+
+/* Pin numbers (01, 02 ...) like the numbered pins of a chip */
+.nav__pin {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-dim);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+/* Underline that "charges" from left to right on hover */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 0.2rem;
+  height: 1px;
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px var(--color-cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.nav__link:hover {
+  color: var(--color-text);
+}
+
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav__link:hover .nav__pin {
+  color: var(--color-cyan);
+}
+
+/* Active page: marked in HTML with aria-current="page" */
+.nav__link[aria-current="page"] {
+  color: var(--color-cyan);
+  background: var(--color-cyan-soft);
+}
+
+.nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav__link[aria-current="page"] .nav__pin {
+  color: var(--color-cyan);
+}
+
+/* Mobile menu button: hidden on desktop (see section 10) */
+.nav__toggle {
+  display: none;
+}
+
+
+/* 6. MAIN CONTENT AND TEMPORARY PAGE HEADINGS ----------------------------- */
+main {
+  flex: 1;  /* fills available space, pushing the footer down */
+}
+
+.page-intro {
+  padding-block: var(--space-24) var(--space-16);
+}
+
+/* Datasheet-style label, e.g. "U1 · HOME" (U1 = first chip on a schematic) */
+.chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.chip-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px var(--color-cyan);
+}
+
+.page-title {
+  margin-top: var(--space-4);
+  font-size: var(--text-2xl);
+}
+
+.page-note {
+  max-width: 40rem;
+  color: var(--color-text-muted);
+}
+
+
+/* 7. COMPONENT: CHIP FRAME --------------------------------------------------
+   A panel styled like an IC package: pins along the top and bottom edges,
+   and a glowing border on hover. Reusable on every page. */
+.chip-frame {
+  position: relative;
+  margin-top: var(--space-12);
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.chip-frame:hover {
+  border-color: var(--color-border-glow);
+  box-shadow: var(--glow-md);
+}
+
+/* Pins: a repeating stripe of 2px lines every 14px */
+.chip-frame::before,
+.chip-frame::after {
+  content: "";
+  position: absolute;
+  left: var(--space-8);
+  right: var(--space-8);
+  height: 6px;
+  background: repeating-linear-gradient(90deg,
+    var(--color-border-glow) 0 2px, transparent 2px 14px);
+  opacity: 0.45;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.chip-frame::before { top: -7px; }
+.chip-frame::after  { bottom: -7px; }
+
+.chip-frame:hover::before,
+.chip-frame:hover::after {
+  opacity: 0.9;
+}
+
+
+/* 8. FOOTER ---------------------------------------------------------------- */
+.site-footer {
+  margin-top: var(--space-24);
+  background: rgba(4, 6, 11, 0.7);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-12) var(--space-8);
+}
+
+.footer__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.footer__logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.footer__name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.footer__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* GitHub icon button */
+.footer__github {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: color var(--duration-base) var(--ease-out),
+              border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.footer__github svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer__github:hover {
+  color: var(--color-cyan);
+  border-color: var(--color-border-glow);
+  box-shadow: var(--glow-sm);
+}
+
+.footer__bottom {
+  padding-block: var(--space-4) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-dim);
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* 9. PAGE TRANSITIONS AND ENTRANCE ANIMATION -------------------------------
+   @view-transition makes supporting browsers (Chrome, Edge, Safari) cross-fade
+   between pages with no JavaScript. Other browsers simply load normally. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+/* Page content rises in gently, one element after another */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.page-intro > * {
+  animation: rise-in var(--duration-slow) var(--ease-out) both;
+}
+
+.page-intro > :nth-child(2) { animation-delay: 80ms; }
+.page-intro > :nth-child(3) { animation-delay: 160ms; }
+
+
+/* 10. RESPONSIVE ---------------------------------------------------------- */
+
+/* Tablet and mobile: links move into a drop-down menu */
+@media (max-width: 768px) {
+  :root {
+    --container-padding: var(--space-4);
+  }
+
+  .nav__toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .nav__toggle-bar {
+    height: 2px;
+    background: var(--color-text);
+    transition: transform var(--duration-base) var(--ease-out),
+                opacity var(--duration-fast) linear;
+  }
+
+  /* The three bars turn into an X when the menu is open */
+  .nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Menu panel below the header: hidden until .is-open is added by JS */
+  .nav__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-2) var(--container-padding) var(--space-6);
+    background: var(--color-bg);  /* opaque, so page content can't show through */
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;  /* also removes links from the Tab order */
+    transform: translateY(-8px);
+    transition: opacity var(--duration-base) var(--ease-out),
+                transform var(--duration-base) var(--ease-out),
+                visibility 0s linear var(--duration-base);
+  }
+
+  .site-header.is-open .nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .nav__link {
+    padding: var(--space-4) var(--space-2);
+    font-size: var(--text-base);
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+  }
+
+  /* On mobile the active page is shown with a left "trace" instead */
+  .nav__link::after {
+    left: 0;
+    right: auto;
+    top: 25%;
+    bottom: 25%;
+    width: 2px;
+    height: auto;
+    transform: scaleY(0);
+  }
+
+  .nav__link:hover::after,
+  .nav__link[aria-current="page"]::after {
+    transform: scaleY(1);
+  }
+
+  .page-intro {
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .chip-frame {
+    padding: var(--space-6);
+  }
+}
+
+/* Small phones: stack the footer */
+@media (max-width: 480px) {
+  .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* 11. REDUCED MOTION -------------------------------------------------------
+   Visitors who ask their system for less motion get no animations.
+   (js/main.js also draws the circuit background without moving signals.) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

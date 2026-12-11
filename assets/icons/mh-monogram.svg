@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>MH monogram</title>
+  <!-- Pins: 4 on each side, like an integrated-circuit package -->
+  <path stroke="#2f7bff" stroke-width="2"
+        d="M16 5v4M21 5v4M27 5v4M32 5v4
+           M16 39v4M21 39v4M27 39v4M32 39v4
+           M5 16h4M5 21h4M5 27h4M5 32h4
+           M39 16h4M39 21h4M39 27h4M39 32h4"/>
+  <!-- Chip package (the body of the chip) -->
+  <rect x="10" y="10" width="28" height="28" rx="3" fill="#0a1428" stroke="#3ee0ff" stroke-width="1.5"/>
+  <!-- Pin-1 marker: the dot real chips use to show orientation -->
+  <circle cx="13.6" cy="13.6" r="1.2" fill="#3ee0ff"/>
+  <!-- Letters M and H drawn as circuit traces -->
+  <path stroke="#e4ecf7" stroke-width="2" stroke-linejoin="round"
+        d="M14.5 31V18l4.5 6.5L23.5 18v13"/>
+  <path stroke="#e4ecf7" stroke-width="2" d="M27 18v13M34 18v13"/>
+  <path stroke="#3ee0ff" stroke-width="2" d="M27 24.5h7"/>
+</svg>
