@@ -24,7 +24,7 @@ Built with HTML, CSS and vanilla JavaScript. Published on GitHub Pages: https://
 │   ├── projects.js   Logic gate simulator and click-to-play videos
 │   └── journey.js    Game logic for the journey page
 └── assets/
-    ├── images/       Photographs (profile.jpg)
+    ├── images/       profile.jpg, and projects/ (video cover artwork)
     └── icons/        SVG icons (mh-monogram.svg: logo and favicon)
 ```
 
