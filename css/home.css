@@ -170,15 +170,18 @@
 .chip-photo__die img {
   width: 100%;
   height: 100%;
-  object-fit: cover;  /* fills the frame without stretching */
+  object-fit: cover;          /* fills the frame without stretching */
+  object-position: 50% 20%;   /* if cropping is ever needed, keep the face (upper part) */
 }
 
-/* Gentle shading at the bottom of the photo */
+/* Blends the photo into the chip: a soft navy vignette around the edges
+   and gentle shading at the bottom. The image file itself is unchanged. */
 .chip-photo__die::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 65%, rgba(4, 6, 11, 0.45));
+  background: linear-gradient(180deg, transparent 70%, rgba(4, 6, 11, 0.5));
+  box-shadow: inset 0 0 40px rgba(8, 18, 38, 0.65);
   pointer-events: none;
 }
 
