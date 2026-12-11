@@ -1,0 +1,10 @@
+/* ==========================================================================
+   style.css: shared styles for every page
+   Sections (filled in during later stages):
+     1. Design tokens (colours, fonts, spacing as CSS custom properties)
+     2. Reset and base typography
+     3. Layout: navigation bar, main content, footer
+     4. Reusable components (cards, buttons, icons)
+     5. Page-specific sections (home, about, projects)
+     6. Responsive breakpoints
+   ========================================================================== */
