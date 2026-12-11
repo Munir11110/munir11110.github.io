@@ -1,0 +1,621 @@
+/* ==========================================================================
+   projects.css: styles used only by projects.html
+   Builds on the design tokens and components in style.css.
+
+   Contents
+     1. Page header and project index
+     2. Project section layout
+     3. Tabs
+     4. "Awaiting details" placeholder blocks
+     5. Photo gallery slots
+     6. OR gate simulator
+     7. Responsive
+   ========================================================================== */
+
+
+/* 1. PAGE HEADER AND PROJECT INDEX ---------------------------------------- */
+.projects-header {
+  padding-block: var(--space-16) var(--space-8);
+}
+
+.projects-header__lede {
+  max-width: 40rem;
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+.projects-header > * {
+  animation: rise-in var(--duration-slow) var(--ease-out) both;
+}
+.projects-header > :nth-child(2) { animation-delay: 80ms; }
+.projects-header > :nth-child(3) { animation-delay: 160ms; }
+.projects-header > :nth-child(4) { animation-delay: 240ms; }
+
+/* Three quick links that jump to each project */
+.project-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.project-index a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.project-index a:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-glow);
+  box-shadow: var(--glow-sm);
+}
+
+.project-index__num {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--color-cyan);
+  text-shadow: 0 0 12px rgba(62, 224, 255, 0.4);
+}
+
+.project-index__title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.project-index__subtitle {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+
+/* 2. PROJECT SECTION LAYOUT ------------------------------------------------ */
+.project {
+  position: relative;
+  padding-block: var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Glowing segment at the start of each section's top border */
+.project::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 120px;
+  height: 1px;
+  background: var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan);
+}
+
+.project__header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+}
+
+/* Large outlined project number */
+.project__number {
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-border-glow);
+}
+
+.project__title {
+  margin-top: var(--space-2);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.project__subtitle {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  color: var(--color-cyan);
+}
+
+/* Decorative schematic on the right of the header */
+.project__art {
+  width: 220px;
+  color: var(--color-cyan);
+  opacity: 0.55;
+}
+
+.project__art svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.project__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: var(--space-12);
+}
+
+
+/* 3. TABS ------------------------------------------------------------------
+   js/main.js builds the tab buttons from each panel's heading. Without
+   JavaScript, all panels are simply shown one after another. */
+.tabs__list {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border);
+  scrollbar-width: thin;
+}
+
+.tabs__tab {
+  position: relative;
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  cursor: pointer;
+  transition: color var(--duration-base) var(--ease-out),
+              background-color var(--duration-base) var(--ease-out);
+}
+
+.tabs__tab::after {
+  content: "";
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px var(--color-cyan);
+  transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.tabs__tab:hover {
+  color: var(--color-text);
+  background: rgba(62, 224, 255, 0.04);
+}
+
+.tabs__tab[aria-selected="true"] {
+  color: var(--color-cyan);
+}
+
+.tabs__tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.tabs__panel {
+  padding-top: var(--space-6);
+}
+
+/* Without JavaScript, panels are stacked with visible headings */
+.tabs__panel + .tabs__panel {
+  margin-top: var(--space-6);
+}
+
+.tabs.is-enhanced .tabs__panel + .tabs__panel {
+  margin-top: 0;
+}
+
+.tabs.is-enhanced .tabs__panel:not([hidden]) {
+  animation: rise-in 350ms var(--ease-out);
+}
+
+.tabs__heading {
+  margin-bottom: var(--space-3);
+  font-size: 1.1rem;
+}
+
+
+/* 4. "AWAITING DETAILS" PLACEHOLDERS ---------------------------------------
+   Marks content that has not been provided yet, so nothing is invented. */
+.pending {
+  padding: var(--space-6);
+  background: rgba(62, 224, 255, 0.03);
+  border: 1px dashed var(--color-border-glow);
+  border-radius: var(--radius-md);
+}
+
+.pending__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+/* Slowly blinking status light */
+.pending__label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--color-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--color-cyan);
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+
+.pending__text {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+
+/* 5. PHOTO GALLERY SLOTS ----------------------------------------------------
+   Each slot shows a photo; if the file is missing, js/main.js adds
+   .is-missing and a "Photo coming soon" placeholder is shown instead. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* The first photo spans the full width */
+.gallery > :first-child {
+  grid-column: 1 / -1;
+}
+
+.media-slot {
+  margin: 0;
+}
+
+.media-slot__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-bg-navy);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.media-slot__frame:hover {
+  border-color: var(--color-border-glow);
+  box-shadow: var(--glow-sm);
+}
+
+/* Corner brackets, like a camera viewfinder */
+.media-slot__frame::before,
+.media-slot__frame::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-cyan);
+  border-style: solid;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.media-slot__frame::before { top: 8px;    left: 8px;  border-width: 1px 0 0 1px; }
+.media-slot__frame::after  { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+.media-slot__frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-slot__fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  background:
+    linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+
+.media-slot__fallback svg {
+  width: 36px;
+  height: 36px;
+  color: var(--color-border-glow);
+}
+
+.media-slot.is-missing .media-slot__frame > img {
+  display: none;
+}
+
+.media-slot.is-missing .media-slot__fallback {
+  display: flex;
+}
+
+.media-slot figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-dim);
+}
+
+
+/* 6. OR GATE SIMULATOR ----------------------------------------------------- */
+.or-sim {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  padding: var(--space-8);
+  background:
+    radial-gradient(circle, rgba(120, 170, 230, 0.1) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    rgba(4, 6, 11, 0.6);
+  border: 1px solid var(--color-border-glow);
+  border-radius: var(--radius-md);
+}
+
+.or-sim__title {
+  margin-top: var(--space-2);
+  font-size: 1.4rem;
+}
+
+.or-sim__text {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.or-sim__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Input switches */
+.or-sim__input {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-glow);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.or-sim__input:hover {
+  box-shadow: var(--glow-sm);
+}
+
+/* Small toggle track inside the button */
+.or-sim__switch {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  background: #0f2233;
+  border: 1px solid var(--color-border-glow);
+  border-radius: 8px;
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.or-sim__switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+  transition: transform var(--duration-base) var(--ease-out),
+              background-color var(--duration-base) var(--ease-out);
+}
+
+.or-sim__input[aria-pressed="true"] .or-sim__switch {
+  background: rgba(62, 224, 255, 0.25);
+}
+
+.or-sim__input[aria-pressed="true"] .or-sim__switch::after {
+  background: var(--color-cyan);
+  transform: translateX(14px);
+}
+
+.or-sim__output {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.or-sim__output strong {
+  color: var(--color-text);
+}
+
+/* Gate diagram: wires turn cyan when they carry a 1 */
+.or-sim__diagram {
+  margin-top: var(--space-6);
+  color: var(--color-text-dim);
+}
+
+.or-sim__diagram svg {
+  width: 100%;
+  max-width: 340px;
+  overflow: visible;
+}
+
+.or-sim__diagram .wire,
+.or-sim__diagram .led {
+  transition: stroke var(--duration-base) var(--ease-out),
+              fill var(--duration-base) var(--ease-out),
+              filter var(--duration-base) var(--ease-out);
+}
+
+.or-sim__diagram .wire.is-high {
+  stroke: var(--color-cyan);
+  filter: drop-shadow(0 0 4px var(--color-cyan));
+}
+
+.or-sim__diagram .led {
+  fill: #0f2233;
+}
+
+.or-sim__diagram .led.is-high {
+  fill: var(--color-cyan);
+  filter: drop-shadow(0 0 8px var(--color-cyan));
+}
+
+.or-sim__diagram text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--color-text-muted);
+}
+
+/* Truth table */
+.truth-table {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-align: center;
+  border-collapse: collapse;
+}
+
+.truth-table caption {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--color-text-dim);
+}
+
+.truth-table th,
+.truth-table td {
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+}
+
+.truth-table th {
+  font-weight: 500;
+  color: var(--color-cyan);
+}
+
+.truth-table td {
+  color: var(--color-text-muted);
+  transition: background-color var(--duration-base) var(--ease-out),
+              color var(--duration-base) var(--ease-out);
+}
+
+/* The row that matches the current inputs */
+.truth-table tr.is-active td {
+  color: var(--color-bg);
+  background: var(--color-cyan);
+}
+
+
+/* 7. RESPONSIVE ----------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .project__art {
+    display: none;
+  }
+
+  .project__header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  /* minmax(0, 1fr), not 1fr: lets the column shrink below its content's
+     natural width, so the wide tab bar scrolls inside itself instead of
+     stretching the whole page */
+  .project__body,
+  .or-sim {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-header {
+    padding-top: var(--space-12);
+  }
+
+  .project-index {
+    grid-template-columns: 1fr;
+  }
+
+  .project {
+    padding-block: var(--space-12);
+  }
+
+  .project__header {
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .or-sim {
+    padding: var(--space-6);
+  }
+}
+
+/* Phones: show all four tabs as a 2 x 2 grid, so none is hidden off-screen */
+@media (max-width: 560px) {
+  .tabs__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    overflow: visible;
+    border-bottom: 0;
+  }
+
+  .tabs__tab {
+    padding: var(--space-3) var(--space-2);
+    white-space: normal;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .tabs__tab[aria-selected="true"] {
+    background: var(--color-cyan-soft);
+    border-color: var(--color-border-glow);
+  }
+
+  .tabs__tab::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}

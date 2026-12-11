@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projects.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,12 +47,230 @@
 
   <!-- ================= Page content ================= -->
   <main id="main">
-    <!-- TEMPORARY heading: replaced when the Projects page is built -->
-    <section class="page-intro container">
+    <!-- ============ Page header + project index ============ -->
+    <header class="projects-header container">
       <p class="chip-label">U3 · Projects</p>
       <h1 class="page-title">Projects</h1>
-      <div class="chip-frame">
-        <p class="page-note">Temporary placeholder. The Projects page content will be built in an upcoming stage.</p>
+      <p class="projects-header__lede">Three projects completed for SITE 1101: Principles of Information Systems at ADA University.</p>
+      <ol class="project-index" aria-label="Jump to a project">
+        <li><a href="#logic-gates"><span class="project-index__num" aria-hidden="true">01</span><span><span class="project-index__title">Logic Gates</span><span class="project-index__subtitle">OR Gate</span></span></a></li>
+        <li><a href="#hour-of-code"><span class="project-index__num" aria-hidden="true">02</span><span><span class="project-index__title">Hour of Code</span><span class="project-index__subtitle">School No. 6</span></span></a></li>
+        <li><a href="#robotics"><span class="project-index__num" aria-hidden="true">03</span><span><span class="project-index__title">Robotics</span><span class="project-index__subtitle">Color Sensor Testing</span></span></a></li>
+      </ol>
+    </header>
+
+    <!--
+      Each project below follows the same structure:
+        header  (number, category, title, subtitle, decorative schematic)
+        body    (tabs with the written details | photo gallery)
+      Blocks marked "Awaiting details" are placeholders for information
+      that has not been provided yet. Nothing in them is invented.
+    -->
+
+    <!-- ============ Project 01: Logic Gates ============ -->
+    <section class="project container" id="logic-gates" aria-labelledby="logic-gates-title">
+      <header class="project__header">
+        <span class="project__number" aria-hidden="true">01</span>
+        <div>
+          <p class="chip-label">Digital Logic</p>
+          <h2 class="project__title" id="logic-gates-title">Logic Gates</h2>
+          <p class="project__subtitle">OR Gate</p>
+        </div>
+        <div class="project__art" aria-hidden="true">
+          <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 22H38M8 38H38M78 30H112"/><path d="M32 12Q46 30 32 48Q62 48 78 30Q62 12 32 12Z"/><circle cx="8" cy="22" r="2.5" fill="currentColor"/><circle cx="8" cy="38" r="2.5" fill="currentColor"/><circle cx="112" cy="30" r="2.5" fill="currentColor"/></svg>
+        </div>
+      </header>
+
+      <div class="project__body">
+        <div class="tabs" data-tabs data-tabs-label="Logic Gates project details">
+          <div class="tabs__panel" id="lg-overview">
+            <h3 class="tabs__heading">Overview</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The project overview and objectives will be added here.</p></div>
+          </div>
+          <div class="tabs__panel" id="lg-tools">
+            <h3 class="tabs__heading">Tools &amp; Skills</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The technologies, tools and skills used will be listed here.</p></div>
+          </div>
+          <div class="tabs__panel" id="lg-contribution">
+            <h3 class="tabs__heading">My Contribution</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">My personal contribution will be described here.</p></div>
+          </div>
+          <div class="tabs__panel" id="lg-learning">
+            <h3 class="tabs__heading">Challenges &amp; Learning</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">Challenges and learning outcomes will be described here.</p></div>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/logic-gates-1.jpg" alt="Logic Gates project, photo 1" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/logic-gates-2.jpg" alt="Logic Gates project, photo 2" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/logic-gates-3.jpg" alt="Logic Gates project, photo 3" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Interactive OR gate: demonstrates standard OR logic (Y = A OR B) -->
+      <div class="or-sim" data-or-sim>
+        <div>
+          <p class="chip-label">Interactive</p>
+          <h3 class="or-sim__title">Try the OR gate</h3>
+          <p class="or-sim__text">Switch the inputs on and off. An OR gate outputs 1 when at least one of its inputs is 1.</p>
+          <div class="or-sim__controls">
+            <button class="or-sim__input" type="button" data-input="a" aria-pressed="false">Input A = <span data-value>0</span><span class="or-sim__switch" aria-hidden="true"></span></button>
+            <button class="or-sim__input" type="button" data-input="b" aria-pressed="false">Input B = <span data-value>0</span><span class="or-sim__switch" aria-hidden="true"></span></button>
+          </div>
+          <p class="or-sim__output" aria-live="polite">Output Y = <strong data-output>0</strong></p>
+          <div class="or-sim__diagram" aria-hidden="true">
+            <svg viewBox="0 0 170 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path class="wire wire-a" d="M16 28H49"/>
+              <path class="wire wire-b" d="M16 52H49"/>
+              <path d="M42 14Q60 40 42 66Q84 66 108 40Q84 14 42 14Z"/>
+              <path class="wire wire-y" d="M108 40H146"/>
+              <circle class="led" cx="154" cy="40" r="7"/>
+              <text x="2" y="32" stroke="none">A</text>
+              <text x="2" y="56" stroke="none">B</text>
+              <text x="150" y="64" stroke="none">Y</text>
+            </svg>
+          </div>
+        </div>
+        <table class="truth-table">
+          <caption>OR truth table</caption>
+          <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Y</th></tr></thead>
+          <tbody>
+            <tr data-row="00"><td>0</td><td>0</td><td>0</td></tr>
+            <tr data-row="01"><td>0</td><td>1</td><td>1</td></tr>
+            <tr data-row="10"><td>1</td><td>0</td><td>1</td></tr>
+            <tr data-row="11"><td>1</td><td>1</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ Project 02: Hour of Code ============ -->
+    <section class="project container" id="hour-of-code" aria-labelledby="hour-of-code-title">
+      <header class="project__header">
+        <span class="project__number" aria-hidden="true">02</span>
+        <div>
+          <p class="chip-label">Coding Education</p>
+          <h2 class="project__title" id="hour-of-code-title">Hour of Code</h2>
+          <p class="project__subtitle">School No. 6</p>
+        </div>
+        <div class="project__art" aria-hidden="true">
+          <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 27H30M90 27H112"/><rect x="30" y="8" width="60" height="38" rx="3"/><path d="M52 46v6M68 46v6M44 52h32"/><path d="M50 20l-7 7 7 7M70 20l7 7-7 7M63 17l-6 20"/></svg>
+        </div>
+      </header>
+
+      <div class="project__body">
+        <div class="tabs" data-tabs data-tabs-label="Hour of Code project details">
+          <div class="tabs__panel" id="hoc-overview">
+            <h3 class="tabs__heading">Overview</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The project overview and objectives will be added here.</p></div>
+          </div>
+          <div class="tabs__panel" id="hoc-tools">
+            <h3 class="tabs__heading">Tools &amp; Skills</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The technologies, tools and skills used will be listed here.</p></div>
+          </div>
+          <div class="tabs__panel" id="hoc-contribution">
+            <h3 class="tabs__heading">My Contribution</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">My personal contribution will be described here.</p></div>
+          </div>
+          <div class="tabs__panel" id="hoc-learning">
+            <h3 class="tabs__heading">Challenges &amp; Learning</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">Challenges and learning outcomes will be described here.</p></div>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/hour-of-code-1.jpg" alt="Hour of Code project, photo 1" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/hour-of-code-2.jpg" alt="Hour of Code project, photo 2" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/hour-of-code-3.jpg" alt="Hour of Code project, photo 3" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Project 03: Robotics ============ -->
+    <section class="project container" id="robotics" aria-labelledby="robotics-title">
+      <header class="project__header">
+        <span class="project__number" aria-hidden="true">03</span>
+        <div>
+          <p class="chip-label">Robotics · Sensors</p>
+          <h2 class="project__title" id="robotics-title">Robotics</h2>
+          <p class="project__subtitle">Color Sensor Testing</p>
+        </div>
+        <div class="project__art" aria-hidden="true">
+          <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 30H40M80 22H112M80 38H112"/><rect x="40" y="12" width="40" height="36" rx="4"/><circle cx="60" cy="30" r="9"/><circle cx="60" cy="30" r="3" fill="currentColor"/><circle cx="112" cy="22" r="2.5" fill="currentColor"/><circle cx="112" cy="38" r="2.5" fill="currentColor"/><circle cx="8" cy="30" r="2.5" fill="currentColor"/></svg>
+        </div>
+      </header>
+
+      <div class="project__body">
+        <div class="tabs" data-tabs data-tabs-label="Robotics project details">
+          <div class="tabs__panel" id="rob-overview">
+            <h3 class="tabs__heading">Overview</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The project overview and objectives will be added here.</p></div>
+          </div>
+          <div class="tabs__panel" id="rob-tools">
+            <h3 class="tabs__heading">Tools &amp; Skills</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">The technologies, tools and skills used will be listed here.</p></div>
+          </div>
+          <div class="tabs__panel" id="rob-contribution">
+            <h3 class="tabs__heading">My Contribution</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">My personal contribution will be described here.</p></div>
+          </div>
+          <div class="tabs__panel" id="rob-learning">
+            <h3 class="tabs__heading">Challenges &amp; Learning</h3>
+            <div class="pending"><p class="pending__label">Awaiting details</p><p class="pending__text">Challenges and learning outcomes will be described here.</p></div>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/robotics-1.jpg" alt="Robotics project, photo 1" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/robotics-2.jpg" alt="Robotics project, photo 2" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+          <figure class="media-slot" data-photo-frame>
+            <div class="media-slot__frame">
+              <img src="assets/images/projects/robotics-3.jpg" alt="Robotics project, photo 3" width="1200" height="900" loading="lazy">
+              <div class="media-slot__fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8h3.5l2-3h7l2 3H21v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo coming soon</div>
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
   </main>
@@ -77,5 +296,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/projects.js"></script>
 </body>
 </html>
