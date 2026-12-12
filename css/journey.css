@@ -1,4 +1,933 @@
 /* ==========================================================================
-   journey.css: styles used only by journey.html (gamified résumé)
-   Kept separate so the game styles cannot affect the other pages.
+   journey.css: styles used only by journey.html (interactive résumé)
+   The résumé is drawn as a printed circuit board (PCB). Builds on the
+   design tokens and components in style.css.
+
+   Contents
+     1. Page header
+     2. Layout (board beside or above the readout)
+     3. Board toolbar
+     4. The board: substrate, mounting holes, silkscreen
+     5. Board grid: where each component sits
+     6. Components (chip packages)
+     7. Traces and signal pulses
+     8. Readout (datasheet panels)
+     9. Content blocks inside the readout
+    10. Fallback without JavaScript, and printing
+    11. Responsive
+    12. Reduced motion
    ========================================================================== */
+
+
+/* 1. PAGE HEADER ---------------------------------------------------------- */
+.journey-header {
+  padding-block: var(--space-16) var(--space-8);
+}
+
+.journey-header__lede {
+  max-width: 44rem;
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+.journey-header > * {
+  animation: rise-in var(--duration-slow) var(--ease-out) both;
+}
+.journey-header > :nth-child(2) { animation-delay: 80ms; }
+.journey-header > :nth-child(3) { animation-delay: 160ms; }
+
+
+/* 2. LAYOUT ---------------------------------------------------------------- */
+.journey {
+  padding-bottom: var(--space-24);
+}
+
+/* Wide screens: board on the left (stays in view), readout on the right.
+   Only once JavaScript has switched the board on (.is-enhanced); without
+   it, the résumé text uses the full width. */
+@media (min-width: 1080px) {
+  .journey__layout.is-enhanced {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .pcb {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-4));
+  }
+}
+
+
+/* 3. BOARD TOOLBAR -------------------------------------------------------- */
+.pcb__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.pcb__hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.pcb__mode {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border-glow);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-out),
+              color var(--duration-base) var(--ease-out);
+}
+
+.pcb__mode:hover {
+  background: var(--color-cyan-soft);
+}
+
+.pcb__mode[aria-pressed="true"] {
+  color: var(--color-bg);
+  background: var(--color-cyan);
+}
+
+
+/* 4. THE BOARD ------------------------------------------------------------- */
+.pcb__board {
+  position: relative;
+  padding: var(--space-12) var(--space-8) var(--space-16);
+  /* Dark solder-mask substrate with a fine via grid */
+  background:
+    radial-gradient(circle, rgba(120, 170, 230, 0.12) 1px, transparent 1.5px) 0 0 / 20px 20px,
+    linear-gradient(160deg, #0a1730 0%, #060d1c 60%, #050a16 100%);
+  border: 1px solid var(--color-border-glow);
+  border-radius: 14px;
+  box-shadow: inset 0 0 60px rgba(4, 6, 11, 0.7), 0 0 40px rgba(47, 123, 255, 0.08);
+}
+
+/* Copper edge line just inside the board outline */
+.pcb__board::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(62, 224, 255, 0.12);
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.pcb__traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Mounting holes in the corners */
+.pcb__hole {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(201, 168, 92, 0.55);  /* gold-plated ring */
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+.pcb__hole--tl { top: 16px; left: 16px; }
+.pcb__hole--tr { top: 16px; right: 16px; }
+.pcb__hole--bl { bottom: 16px; left: 16px; }
+.pcb__hole--br { bottom: 16px; right: 16px; }
+
+/* Silkscreen board label */
+.pcb__silk {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  display: flex;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(228, 236, 247, 0.32);
+  transform: translateX(-50%);
+}
+
+
+/* 5. BOARD GRID ------------------------------------------------------------
+   Four columns, three rows. The signal flows left to right: from the
+   core (who I am), through education, skills, projects and strengths,
+   to the output connector (where I am heading). */
+.pcb__parts {
+  position: relative;  /* above the traces */
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  grid-template-areas:
+    ".     education skills    ."
+    "intro deco      projects  ambitions"
+    ".     interests strengths .";
+  gap: var(--space-12) var(--space-8);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pcb__slot--intro     { grid-area: intro; }
+.pcb__slot--education { grid-area: education; }
+.pcb__slot--skills    { grid-area: skills; }
+.pcb__slot--projects  { grid-area: projects; }
+.pcb__slot--strengths { grid-area: strengths; }
+.pcb__slot--interests { grid-area: interests; }
+.pcb__slot--ambitions { grid-area: ambitions; }
+.pcb__slot--deco      { grid-area: deco; }
+
+/* Decorative crystal and passives (no information, hidden on phones) */
+.pcb__deco {
+  width: 100%;
+  max-width: 120px;
+  margin-inline: auto;
+  color: rgba(139, 155, 180, 0.35);
+}
+
+.pcb__deco text {
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+
+/* 6. COMPONENTS -------------------------------------------------------------
+   Each component is a <button> styled as a chip package: a dark body,
+   pins along its edges (drawn with repeating gradients), a reference
+   designator such as "U2", and a status LED. */
+.part {
+  --pin-color: rgba(139, 155, 180, 0.55);
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 92px;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  color: var(--color-text);
+  background: linear-gradient(180deg, #111c30, #0a1222);
+  border: 1px solid rgba(139, 155, 180, 0.35);
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  /* Own stacking context, so the pins (z-index: -1) stay just behind
+     this chip instead of slipping behind the whole board */
+  isolation: isolate;
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+/* Pins along the top and bottom edges (DIP package) */
+.part::before {
+  content: "";
+  position: absolute;
+  inset: -6px 12px;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, var(--pin-color) 0 4px, transparent 4px 13px) top / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--pin-color) 0 4px, transparent 4px 13px) bottom / 100% 6px no-repeat;
+  transition: filter var(--duration-base) var(--ease-out);
+}
+
+.part__ref {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  color: var(--color-cyan);
+}
+
+.part__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.part__spec {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+/* Status LED in the corner */
+.part__led {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  background: #1a2a40;
+  border-radius: 50%;
+  transition: background-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Hover: lift slightly */
+.part:hover {
+  border-color: var(--color-border-glow);
+  transform: translateY(-2px);
+}
+
+/* Linked: connected to the selected component by an active trace */
+.part.is-linked {
+  border-color: rgba(62, 224, 255, 0.55);
+}
+
+.part.is-linked .part__led {
+  background: var(--color-blue);
+  box-shadow: 0 0 8px var(--color-blue);
+}
+
+/* Selected: lit up */
+.part.is-selected {
+  --pin-color: var(--color-cyan);
+  background: linear-gradient(180deg, #0f2a44, #0a1a30);
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 1px var(--color-cyan), 0 0 26px rgba(62, 224, 255, 0.35);
+}
+
+.part.is-selected::before {
+  filter: drop-shadow(0 0 3px var(--color-cyan));
+}
+
+.part.is-selected .part__led {
+  background: var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan), 0 0 3px #fff;
+}
+
+.part:focus-visible {
+  outline-offset: 5px;
+}
+
+/* Core (U1): larger chip with pins on all four sides */
+.part--core {
+  min-height: 120px;
+  padding-block: var(--space-6);
+}
+
+.part--core::after {
+  content: "";
+  position: absolute;
+  inset: 12px -6px;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(180deg, var(--pin-color) 0 4px, transparent 4px 13px) left / 6px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--pin-color) 0 4px, transparent 4px 13px) right / 6px 100% no-repeat;
+}
+
+/* Memory (U2): small notch at the top, as on many memory chips */
+.part--memory {
+  border-top-left-radius: 14px;
+}
+
+/* Sensor (U6): round sensing window */
+.part--sensor .part__led {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(139, 155, 180, 0.45);
+}
+
+/* Output connector (J1): gold edge pads on the right, no DIP pins */
+.part--connector {
+  border-right: 3px solid rgba(201, 168, 92, 0.75);
+  border-radius: 6px 2px 2px 6px;
+}
+
+.part--connector::before {
+  inset: 10px -9px 10px auto;
+  width: 6px;
+  background: repeating-linear-gradient(180deg, rgba(201, 168, 92, 0.85) 0 7px, transparent 7px 12px);
+}
+
+.part--connector.is-selected {
+  border-right-color: #e0c27a;
+}
+
+
+/* 7. TRACES AND SIGNAL PULSES --------------------------------------------- */
+.trace__line {
+  fill: none;
+  stroke: rgba(47, 123, 255, 0.45);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke var(--duration-base) var(--ease-out);
+}
+
+.trace__pad {
+  fill: #0a1428;
+  stroke: rgba(62, 224, 255, 0.45);
+  stroke-width: 2;
+}
+
+/* The pulse: a short dash that travels along the trace. pathLength="100"
+   on the path makes the dash pattern the same on long and short traces. */
+.trace__pulse {
+  fill: none;
+  stroke: var(--color-cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 98;
+  opacity: 0.35;
+  animation: signal var(--pulse-duration, 6s) linear var(--pulse-delay, 0s) infinite;
+}
+
+@keyframes signal {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Active traces: connected to the selected component */
+.trace.is-active .trace__line {
+  stroke: var(--color-cyan);
+  filter: drop-shadow(0 0 4px rgba(62, 224, 255, 0.8));
+}
+
+.trace.is-active .trace__pad {
+  fill: var(--color-cyan);
+  stroke: var(--color-cyan);
+}
+
+.trace.is-active .trace__pulse {
+  stroke: #ffffff;
+  stroke-width: 4;
+  stroke-dasharray: 4 46;  /* two pulses at a time */
+  opacity: 0.9;
+  animation-duration: 2.4s;
+  filter: drop-shadow(0 0 4px var(--color-cyan));
+}
+
+/* Power-on: traces draw themselves once when the page opens */
+.is-powering-on .trace__line {
+  stroke-dasharray: 2000;
+  animation: power-on 1.4s var(--ease-out) both;
+}
+
+@keyframes power-on {
+  from { stroke-dashoffset: 2000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+
+/* 8. READOUT ------------------------------------------------------------------
+   With JavaScript, the readout is a single datasheet panel showing the
+   selected component. */
+.readout.is-enhanced:not(.is-show-all) {
+  position: relative;
+  padding: var(--space-8);
+  background: rgba(6, 12, 24, 0.9);
+  border: 1px solid var(--color-border-glow);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glow-sm);
+}
+
+/* Probe line from the readout back to the board (wide screens) */
+@media (min-width: 1080px) {
+  .readout.is-enhanced:not(.is-show-all)::before {
+    content: "";
+    position: absolute;
+    top: 48px;
+    left: calc(-1 * var(--space-8));
+    width: var(--space-8);
+    height: 1px;
+    background: var(--color-cyan);
+    box-shadow: 0 0 6px var(--color-cyan);
+  }
+}
+
+.readout__panel {
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+
+.readout__panel:focus {
+  outline: none;
+}
+
+.readout.is-enhanced .readout__panel.is-current {
+  animation: readout-in var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes readout-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* In "show all" mode (and without JavaScript) panels are separate cards */
+.readout:not(.is-enhanced) .readout__panel,
+.readout.is-show-all .readout__panel {
+  padding: var(--space-8);
+  background: rgba(6, 12, 24, 0.85);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.readout:not(.is-enhanced) .readout__panel + .readout__panel,
+.readout.is-show-all .readout__panel + .readout__panel {
+  margin-top: var(--space-6);
+}
+
+.readout.is-show-all {
+  margin-top: var(--space-8);
+}
+
+.readout.is-show-all .readout__panel.is-current {
+  border-color: var(--color-cyan);
+  box-shadow: var(--glow-sm);
+}
+
+@media (min-width: 1080px) {
+  .readout.is-show-all {
+    margin-top: 0;
+  }
+}
+
+.readout__head {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px dashed var(--color-border-glow);
+}
+
+.readout__ref {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.readout__title {
+  margin-top: var(--space-1);
+  font-size: 1.6rem;
+}
+
+.readout__lead {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.readout__note {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.readout__panel p {
+  color: var(--color-text-muted);
+}
+
+.readout__panel .datasheet {
+  margin-top: var(--space-6);
+}
+
+
+/* 9. CONTENT BLOCKS -------------------------------------------------------- */
+
+/* Big numeric readings (Education) */
+.readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.reading {
+  padding: var(--space-3);
+  background: rgba(4, 6, 11, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.reading__value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--color-cyan);
+  text-shadow: 0 0 12px rgba(62, 224, 255, 0.35);
+}
+
+.reading__label {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Steps joined by a vertical trace (Education, Ambitions) */
+.path-list {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+  list-style: none;
+}
+
+.path-list::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  width: 2px;
+  background: linear-gradient(var(--color-blue), var(--color-cyan));
+  opacity: 0.6;
+}
+
+.path-list li {
+  position: relative;
+  color: var(--color-text-muted);
+}
+
+/* Via on the trace */
+.path-list li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(-1 * var(--space-6));
+  width: 12px;
+  height: 12px;
+  background: var(--color-bg);
+  border: 2px solid var(--color-cyan);
+  border-radius: 50%;
+}
+
+.path-list li:last-child::before {
+  background: var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan);
+}
+
+.path-list__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+/* Skill groups */
+.skill-group + .skill-group {
+  margin-top: var(--space-6);
+}
+
+.skill-group__title {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.skill-group__source {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-dim);
+}
+
+/* Projects */
+.mini-projects {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-project {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: rgba(4, 6, 11, 0.55);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.mini-project:hover {
+  border-color: var(--color-border-glow);
+}
+
+.mini-project__num {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--color-cyan);
+}
+
+.mini-project__title {
+  font-size: 1.05rem;
+}
+
+.mini-project__cat {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+.mini-project p {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.mini-project__link {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-cyan);
+}
+
+.mini-project__link:hover {
+  text-decoration: underline;
+}
+
+/* Strengths and interests */
+.spec-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spec-list > li {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.spec-list > li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.spec-list__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+  font-size: 1.05rem;
+}
+
+.spec-list__pin {
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-bg);
+  background: var(--color-cyan);
+  border-radius: 3px;
+}
+
+.spec-list .tag-list {
+  margin-top: var(--space-2);
+}
+
+/* Connected traces (added by js/journey.js) */
+.connections {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-border-glow);
+}
+
+.connections__title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+.connections__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connections__link {
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-cyan);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.connections__link:hover {
+  text-decoration: underline;
+}
+
+.connections__meaning {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+
+/* 10. FALLBACK AND PRINT -----------------------------------------------------
+   Without JavaScript the board keeps its hidden attribute and the seven
+   readout panels are shown in order (styled in section 8). */
+@media print {
+  .pcb,
+  .connections {
+    display: none !important;
+  }
+
+  .readout__panel[hidden] {
+    display: block !important;
+  }
+
+  .readout,
+  .readout__panel {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* 11. RESPONSIVE ------------------------------------------------------------ */
+
+/* Narrower boards: tighter spacing, smaller chips */
+@media (max-width: 900px) {
+  .pcb__board {
+    padding-inline: var(--space-6);
+  }
+
+  .pcb__parts {
+    column-gap: var(--space-6);
+  }
+
+  .part {
+    padding-inline: var(--space-3);
+  }
+
+  .part__name {
+    font-size: 0.92rem;
+  }
+
+  .pcb__silk span:last-child {
+    display: none;
+  }
+}
+
+/* Phones: components in a single column, traces on a bus at the left
+   edge, and the readout opens directly under the selected component */
+@media (max-width: 640px) {
+  .journey-header {
+    padding-top: var(--space-12);
+  }
+
+  .pcb__hint-keys {
+    display: none;  /* arrow keys rarely apply on touch screens */
+  }
+
+  .pcb__board {
+    padding: var(--space-12) var(--space-3) var(--space-8) 44px;
+  }
+
+  /* More room for text in the readout under a component */
+  .readout__title {
+    font-size: 1.35rem;
+  }
+
+  .readout__lead {
+    font-size: 1rem;
+  }
+
+  .readout__panel .datasheet__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .pcb__parts {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    row-gap: var(--space-6);
+  }
+
+  .pcb__slot {
+    grid-area: auto !important;
+  }
+
+  .pcb__slot--deco {
+    display: none;
+  }
+
+  .part,
+  .part--core {
+    min-height: 76px;
+    padding-block: var(--space-3);
+  }
+
+  .readout.is-enhanced:not(.is-show-all) {
+    margin-top: var(--space-4);
+    padding: var(--space-5, 1.25rem) var(--space-4);
+  }
+
+  .readings {
+    gap: var(--space-2);
+  }
+
+  .reading__value {
+    font-size: 1.3rem;
+  }
+
+  .readout:not(.is-enhanced) .readout__panel,
+  .readout.is-show-all .readout__panel {
+    padding: var(--space-6) var(--space-4);
+  }
+}
+
+
+/* 12. REDUCED MOTION --------------------------------------------------------
+   No travelling pulses or power-on drawing; selection still lights up the
+   traces and components. (style.css also shortens all transitions.) */
+@media (prefers-reduced-motion: reduce) {
+  .trace__pulse {
+    display: none;
+  }
+
+  .is-powering-on .trace__line {
+    animation: none;
+    stroke-dasharray: none;
+  }
+
+  .part:hover {
+    transform: none;
+  }
+}

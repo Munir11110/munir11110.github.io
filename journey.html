@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of Munir Hazi, Electrical Engineering student at ADA University.">
+  <meta name="description" content="Interactive résumé of Munir Hazi, Electrical Engineering student at ADA University, designed as a printed circuit board.">
   <meta name="theme-color" content="#04060b">
   <title>Interactive Resume | Munir Hazi</title>
   <link rel="icon" href="assets/icons/mh-monogram.svg" type="image/svg+xml">
@@ -47,12 +47,256 @@
 
   <!-- ================= Page content ================= -->
   <main id="main">
-    <!-- TEMPORARY heading: replaced when the Interactive Resume page is built -->
-    <section class="page-intro container">
+    <!-- ============ Page header ============ -->
+    <header class="journey-header container">
       <p class="chip-label">U4 · Interactive Resume</p>
       <h1 class="page-title">Interactive Resume</h1>
-      <div class="chip-frame">
-        <p class="page-note">Temporary placeholder. The Interactive Resume page content will be built in an upcoming stage.</p>
+      <p class="journey-header__lede">My résumé as a printed circuit board. Each component holds one part of my story, and the traces show how they connect: from where I come from to where I am heading.</p>
+    </header>
+
+    <!--
+      HOW THIS PAGE WORKS
+      - .pcb__board is the interactive circuit board. It is hidden in the
+        HTML and shown by js/journey.js, which also draws the traces.
+      - .readout holds one <article> per component. Without JavaScript (and
+        when printed) the board stays hidden and all seven articles are
+        shown one after another as a normal résumé.
+      - All content comes from information already confirmed for this site.
+    -->
+    <section class="journey container" aria-label="Circuit board résumé">
+      <div class="journey__layout">
+
+        <!-- ============ The circuit board ============ -->
+        <div class="pcb" data-pcb hidden>
+          <div class="pcb__toolbar">
+            <p class="pcb__hint" id="pcb-hint">Select a component to read its datasheet. <span class="pcb__hint-keys">Arrow keys move between components.</span></p>
+            <button class="pcb__mode" type="button" data-show-all aria-pressed="false">Show all sections</button>
+          </div>
+
+          <div class="pcb__board" data-board>
+            <!-- Traces are drawn here by js/journey.js -->
+            <svg class="pcb__traces" data-traces aria-hidden="true" focusable="false"></svg>
+
+            <!-- Decorative board markings -->
+            <span class="pcb__hole pcb__hole--tl" aria-hidden="true"></span>
+            <span class="pcb__hole pcb__hole--tr" aria-hidden="true"></span>
+            <span class="pcb__hole pcb__hole--bl" aria-hidden="true"></span>
+            <span class="pcb__hole pcb__hole--br" aria-hidden="true"></span>
+            <p class="pcb__silk" aria-hidden="true"><span>MH-01</span><span>Rev A</span><span>EE · ADA University</span></p>
+
+            <ul class="pcb__parts" role="list" aria-describedby="pcb-hint">
+              <li class="pcb__slot pcb__slot--intro">
+                <button class="part part--core" type="button" data-part="intro" aria-controls="rp-intro" aria-pressed="false">
+                  <span class="part__ref">U1</span>
+                  <span class="part__name">Introduction</span>
+                  <span class="part__spec">Core · MH</span>
+                  <span class="part__led" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li class="pcb__slot pcb__slot--education">
+                <button class="part part--memory" type="button" data-part="education" aria-controls="rp-education" aria-pressed="false">
+                  <span class="part__ref">U2</span>
+                  <span class="part__name">Education</span>
+                  <span class="part__spec">9 schools · 2030</span>
+                  <span class="part__led" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li class="pcb__slot pcb__slot--skills">
+                <button class="part" type="button" data-part="skills" aria-controls="rp-skills" aria-pressed="false">
+                  <span class="part__ref">U3</span>
+                  <span class="part__name">Technical Skills</span>
+                  <span class="part__spec">Java · Python</span>
+                  <span class="part__led" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li class="pcb__slot pcb__slot--projects">
+                <button class="part" type="button" data-part="projects" aria-controls="rp-projects" aria-pressed="false">
+                  <span class="part__ref">U4</span>
+                  <span class="part__name">Projects</span>
+                  <span class="part__spec">3 team projects</span>
+                  <span class="part__led" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li class="pcb__slot pcb__slot--strengths">
+                <button class="part" type="button" data-part="strengths" aria-controls="rp-strengths" aria-pressed="false">
+                  <span class="part__ref">U5</span>
+                  <span class="part__name">Strengths</span>
+                  <span class="part__spec">4 core strengths</span>
+                  <span class="part__led" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li class="pcb__slot pcb__slot--interests">
+                <button class="part part--sensor" type="button" data-part="interests" aria-controls="rp-interests" aria-pressed="false">
+                  <span class="part__ref">U6</span>
+                  <span class="part__name">Interests</span>
+                  <span class="part__spec">Chips · Sport</span>
+                  <span class="part__led" aria-hidden="true"></span>
+                </button>
+              </li>
+              <!-- Decorative passive components in the middle of the board -->
+              <li class="pcb__slot pcb__slot--deco" aria-hidden="true">
+                <svg class="pcb__deco" viewBox="0 0 120 70" fill="none">
+                  <rect x="34" y="18" width="52" height="24" rx="12" stroke="currentColor" stroke-width="1.5"/>
+                  <text x="60" y="34" text-anchor="middle" fill="currentColor" stroke="none">Y1</text>
+                  <path d="M20 30H34M86 30H100" stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="8" y="52" width="18" height="8" rx="1.5" stroke="currentColor"/>
+                  <rect x="51" y="52" width="18" height="8" rx="1.5" stroke="currentColor"/>
+                  <rect x="94" y="52" width="18" height="8" rx="1.5" stroke="currentColor"/>
+                  <text x="17" y="68" text-anchor="middle" fill="currentColor" stroke="none">C1</text>
+                  <text x="60" y="68" text-anchor="middle" fill="currentColor" stroke="none">R1</text>
+                  <text x="103" y="68" text-anchor="middle" fill="currentColor" stroke="none">C2</text>
+                </svg>
+              </li>
+              <li class="pcb__slot pcb__slot--ambitions">
+                <button class="part part--connector" type="button" data-part="ambitions" aria-controls="rp-ambitions" aria-pressed="false">
+                  <span class="part__ref">J1</span>
+                  <span class="part__name">Ambitions</span>
+                  <span class="part__spec">Output</span>
+                  <span class="part__led" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Announces the selected component to screen readers -->
+          <p class="visually-hidden" aria-live="polite" data-status></p>
+        </div>
+
+        <!-- ============ Datasheet readouts (one per component) ============ -->
+        <div class="readout" data-readout>
+
+          <article class="readout__panel" id="rp-intro" data-panel="intro" tabindex="-1" aria-labelledby="rp-intro-title">
+            <header class="readout__head">
+              <span class="readout__ref">U1 · Core</span>
+              <h2 class="readout__title" id="rp-intro-title">Personal Introduction</h2>
+            </header>
+            <p class="readout__lead">Munir Hazi · Electrical Engineering Student | Aspiring Semiconductor Engineer</p>
+            <p>I am an Electrical Engineering student at ADA University with a strong interest in semiconductor technology and chip design. Having studied at nine different schools, including two years in the United States, I have developed adaptability and an appreciation for different perspectives. Beyond engineering, I am passionate about programming, sports and continuous personal development.</p>
+            <dl class="datasheet">
+              <div class="datasheet__row"><dt>Born</dt><dd>Baku, Azerbaijan</dd></div>
+              <div class="datasheet__row"><dt>Origin</dt><dd>Qubadli, Azerbaijan</dd></div>
+              <div class="datasheet__row"><dt>University</dt><dd>ADA University</dd></div>
+              <div class="datasheet__row"><dt>Program</dt><dd>Electrical Engineering · Class of 2030</dd></div>
+            </dl>
+          </article>
+
+          <article class="readout__panel" id="rp-education" data-panel="education" tabindex="-1" aria-labelledby="rp-education-title">
+            <header class="readout__head">
+              <span class="readout__ref">U2 · Memory</span>
+              <h2 class="readout__title" id="rp-education-title">Educational Journey</h2>
+            </header>
+            <ul class="readings" role="list">
+              <li class="reading"><span class="reading__value">9</span><span class="reading__label">Schools attended</span></li>
+              <li class="reading"><span class="reading__value">2</span><span class="reading__label">Years in the United States</span></li>
+              <li class="reading"><span class="reading__value">2030</span><span class="reading__label">Graduating class</span></li>
+            </ul>
+            <ol class="path-list">
+              <li><span class="path-list__label">Origin</span>Born in Baku, Azerbaijan; originally from Qubadli.</li>
+              <li><span class="path-list__label">School years</span>Nine different schools, including two years in the United States. Each new school meant a new environment, new classmates and new expectations, and learning to adapt became part of who I am.</li>
+              <li><span class="path-list__label">Now</span>Electrical Engineering at ADA University, Class of 2030.</li>
+              <li><span class="path-list__label">Course</span>SITE 1101 · Principles of Information Systems, the course this portfolio was built for.</li>
+            </ol>
+          </article>
+
+          <article class="readout__panel" id="rp-skills" data-panel="skills" tabindex="-1" aria-labelledby="rp-skills-title">
+            <header class="readout__head">
+              <span class="readout__ref">U3 · Logic</span>
+              <h2 class="readout__title" id="rp-skills-title">Technical Skills</h2>
+            </header>
+            <p class="readout__note">Grouped by where I have used them, without self-rated levels.</p>
+            <div class="skill-group">
+              <h3 class="skill-group__title">Programming languages</h3>
+              <ul class="tag-list"><li class="tag">Java</li><li class="tag">Python</li></ul>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-group__title">Digital logic <span class="skill-group__source">Logic Gates project</span></h3>
+              <ul class="tag-list"><li class="tag">Digital logic</li><li class="tag">Boolean logic</li><li class="tag">Circuit construction</li></ul>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-group__title">Sensors and control <span class="skill-group__source">Line-Following Robot project</span></h3>
+              <ul class="tag-list"><li class="tag">Colour sensor testing</li><li class="tag">Sensor calibration</li><li class="tag">Feedback control</li><li class="tag">Troubleshooting</li></ul>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-group__title">Communication <span class="skill-group__source">Logic Gates and Hour of Code projects</span></h3>
+              <ul class="tag-list"><li class="tag">Technical communication</li><li class="tag">Community outreach</li><li class="tag">Event organization</li><li class="tag">Coding education</li></ul>
+            </div>
+          </article>
+
+          <article class="readout__panel" id="rp-projects" data-panel="projects" tabindex="-1" aria-labelledby="rp-projects-title">
+            <header class="readout__head">
+              <span class="readout__ref">U4 · Processor</span>
+              <h2 class="readout__title" id="rp-projects-title">Engineering Projects</h2>
+            </header>
+            <p class="readout__note">Three SITE 1101 team projects with Team 48, where each member contributed an equal 25%.</p>
+            <ol class="mini-projects">
+              <li class="mini-project">
+                <span class="mini-project__num" aria-hidden="true">01</span>
+                <div>
+                  <h3 class="mini-project__title">Logic Gates <span class="mini-project__cat">Digital Logic</span></h3>
+                  <p>Our team constructed AND, OR and NOT logic gates. I constructed the OR gate together with Sinan Tahirov.</p>
+                  <a class="mini-project__link" href="projects.html#logic-gates">View Logic Gates project <span aria-hidden="true">→</span></a>
+                </div>
+              </li>
+              <li class="mini-project">
+                <span class="mini-project__num" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="mini-project__title">Hour of Code <span class="mini-project__cat">Coding Education</span></h3>
+                  <p>An English-language Hour of Code event for 18 eighth-grade students at School No. 6. I communicated with communities and secured the school for the event.</p>
+                  <a class="mini-project__link" href="projects.html#hour-of-code">View Hour of Code project <span aria-hidden="true">→</span></a>
+                </div>
+              </li>
+              <li class="mini-project">
+                <span class="mini-project__num" aria-hidden="true">03</span>
+                <div>
+                  <h3 class="mini-project__title">Line-Following Robot <span class="mini-project__cat">Robotics · Sensors</span></h3>
+                  <p>A line-following robot using a colour sensor and a proportional-derivative (PD) control algorithm. I tested the colour sensor.</p>
+                  <a class="mini-project__link" href="projects.html#robotics">View Line-Following Robot project <span aria-hidden="true">→</span></a>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="readout__panel" id="rp-strengths" data-panel="strengths" tabindex="-1" aria-labelledby="rp-strengths-title">
+            <header class="readout__head">
+              <span class="readout__ref">U5 · Regulator</span>
+              <h2 class="readout__title" id="rp-strengths-title">Personal Strengths</h2>
+            </header>
+            <ul class="spec-list" role="list">
+              <li><h3 class="spec-list__title"><span class="spec-list__pin" aria-hidden="true">S1</span>Adaptability</h3><p>Studying at nine different schools, including two years in the United States, taught me to adjust quickly to new environments, people and expectations.</p></li>
+              <li><h3 class="spec-list__title"><span class="spec-list__pin" aria-hidden="true">S2</span>Curiosity</h3><p>I want to understand how technology works at its most fundamental level. That curiosity is what draws me to semiconductors and chip design.</p></li>
+              <li><h3 class="spec-list__title"><span class="spec-list__pin" aria-hidden="true">S3</span>Problem-Solving</h3><p>Engineering and programming both come down to breaking a problem into smaller parts and solving them step by step, a way of thinking I keep developing.</p></li>
+              <li><h3 class="spec-list__title"><span class="spec-list__pin" aria-hidden="true">S4</span>Teamwork</h3><p>All three of my SITE 1101 projects were completed as part of Team 48, with each of the four members contributing an equal share.</p></li>
+            </ul>
+          </article>
+
+          <article class="readout__panel" id="rp-interests" data-panel="interests" tabindex="-1" aria-labelledby="rp-interests-title">
+            <header class="readout__head">
+              <span class="readout__ref">U6 · Sensor</span>
+              <h2 class="readout__title" id="rp-interests-title">Interests</h2>
+            </header>
+            <ul class="spec-list" role="list">
+              <li><h3 class="spec-list__title">Semiconductor Technology</h3><p>The materials and devices, such as transistors and integrated circuits, at the heart of every modern electronic system.</p></li>
+              <li><h3 class="spec-list__title">Chip Design</h3><p>Designing the circuits that become integrated chips, starting from basic building blocks like logic gates.</p></li>
+              <li><h3 class="spec-list__title">Programming</h3><p>I program in Java and Python. Hardware and software are closely connected, and programming is an essential skill for a modern engineer.</p></li>
+              <li><h3 class="spec-list__title">Engineering</h3><p>How components, circuits and sensors work together in real systems.</p></li>
+              <li><h3 class="spec-list__title">Sports</h3><ul class="tag-list"><li class="tag">Football</li><li class="tag">Basketball</li><li class="tag">Brazilian Jiu-Jitsu</li><li class="tag">Fitness</li></ul></li>
+            </ul>
+          </article>
+
+          <article class="readout__panel" id="rp-ambitions" data-panel="ambitions" tabindex="-1" aria-labelledby="rp-ambitions-title">
+            <header class="readout__head">
+              <span class="readout__ref">J1 · Output</span>
+              <h2 class="readout__title" id="rp-ambitions-title">Future Ambitions</h2>
+            </header>
+            <p class="readout__lead">My goal is to become a semiconductor engineer, specializing in semiconductor technology and chip design.</p>
+            <ol class="path-list">
+              <li><span class="path-list__label">Stage 1 · Now</span>Electrical Engineering at ADA University, studying toward my degree as part of the Class of 2030.</li>
+              <li><span class="path-list__label">Stage 2 · Building</span>Strong engineering foundations: developing my knowledge of electronics, digital logic and programming.</li>
+              <li><span class="path-list__label">Stage 3 · Goal</span>Semiconductor engineering: specializing in semiconductor technology and chip design.</li>
+            </ol>
+          </article>
+
+        </div>
       </div>
     </section>
   </main>
